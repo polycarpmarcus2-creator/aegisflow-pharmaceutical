@@ -7,7 +7,9 @@ const API = configuredApi
   ? configuredApi.replace(/\/$/, '')
   : localHost && window.location.port && window.location.port !== '5000'
     ? `${window.location.protocol}//${window.location.hostname}:5000/api`
-    : '/api';
+    : !localHost
+      ? 'https://aegisflow-pharmaceutical.onrender.com/api'
+      : '/api';
 
 export const getToken = () => localStorage.getItem('token');
 export const getUser = () => JSON.parse(localStorage.getItem('user') || 'null');
@@ -30,7 +32,7 @@ export async function api(path, { method = 'GET', body } = {}) {
 
   if (res.status === 401 && path !== '/auth/login') logout();
   if (res.status === 405) {
-    throw new Error(`The request reached a server that does not handle this API route. Check that the Aegisflow backend is running on port 5000. (${method} ${API + path})`);
+    throw new Error(`The server does not allow this API request. Check the backend route and deployment settings. (${method} ${API + path})`);
   }
   if (!res.ok) throw new Error(data.message || data.error || `Request failed (${res.status})`);
   return data;
