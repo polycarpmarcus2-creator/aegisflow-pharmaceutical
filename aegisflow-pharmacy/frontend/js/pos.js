@@ -15,8 +15,6 @@ let heldId = null;
 $('who').textContent = `${user.full_name || user.name || ''} (${user.role})`;
 $('greetingName').textContent = user.full_name?.split(' ')[0] || user.name?.split(' ')[0] || 'team';
 $('avatarInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
-$('greetingName').textContent = user.full_name?.split(' ')[0] || user.name?.split(' ')[0] || 'team';
-$('avatarInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 $('logoutBtn').onclick = logout;
 
 function show(text, type = 'danger') {
