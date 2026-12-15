@@ -1,7 +1,11 @@
-const { Pool } = require('pg');
-require('dotenv').config();
+import pg from 'pg';
+import dotenv from 'dotenv';
 
-const pool = new Pool(
+dotenv.config();
+
+const { Pool } = pg;
+
+export const pool = new Pool(
   process.env.DATABASE_URL
     ? {
         connectionString: process.env.DATABASE_URL,
@@ -15,3 +19,7 @@ const pool = new Pool(
         port: process.env.DB_PORT,
       }
 );
+
+export const query = (text, params) => pool.query(text, params);
+
+export default pool;
