@@ -12,8 +12,10 @@
     <div class="card-body p-4">
       <h4 class="mb-3 text-center">Aegisflow Pharmacy</h4>
       <div id="error" class="alert alert-danger d-none"></div>
-      <input id="login" class="form-control mb-2" placeholder="Email or username" autofocus>
-      <input id="password" type="password" class="form-control mb-3" placeholder="Password">
+      <label for="login" class="form-label">Username</label>
+      <input id="login" name="username" class="form-control mb-3" placeholder="Enter your username" autocomplete="username" required autofocus>
+      <label for="password" class="form-label">Password</label>
+      <div class="password-control"><input id="password" name="password" type="password" class="form-control mb-3" placeholder="Enter your password" autocomplete="current-password" required><button id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button></div>
       <button id="go" class="btn btn-primary w-100">Log in</button>
     </div>
   </div>
@@ -25,13 +27,16 @@
 
     async function login() {
       error.classList.add('d-none');
+      const button = document.getElementById('go');
+      button.disabled = true;
+      button.textContent = 'Signing in…';
       const value = document.getElementById('login').value.trim();
       const password = document.getElementById('password').value;
       try {
         // Sends both names, so it works whichever your backend reads
         const data = await api('/auth/login', {
           method: 'POST',
-          body: { email: value, username: value, password },
+          body: { username: value, password },
         });
         localStorage.setItem('token', data.token || data.accessToken);
         localStorage.setItem('user', JSON.stringify(data.user));
@@ -39,11 +44,31 @@
       } catch (e) {
         error.textContent = e.message;
         error.classList.remove('d-none');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Log in';
       }
     }
 
     document.getElementById('go').onclick = login;
-    document.getElementById('password').onkeydown = (e) => e.key === 'Enter' && login();
+    document.getElementById('password').addEventListener('input', (event) => {
+      event.currentTarget.dataset.hasInput = event.currentTarget.value.length ? 'true' : 'false';
+    });
+    document.getElementById('togglePassword').onclick = (event) => {
+      const field = document.getElementById('password');
+      const visible = field.type === 'password';
+      field.type = visible ? 'text' : 'password';
+      event.currentTarget.textContent = visible ? 'Hide' : 'Show';
+      event.currentTarget.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+      event.currentTarget.setAttribute('aria-pressed', String(visible));
+      field.focus();
+    };
+    document.getElementById('login').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') login();
+    });
+    document.getElementById('password').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') login();
+    });
   </script>
 </body>
 </html>
