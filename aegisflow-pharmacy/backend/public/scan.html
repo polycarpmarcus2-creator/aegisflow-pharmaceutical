@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aegisflow Scanner</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    #header {
+      padding: 12px 16px;
+      font-weight: bold;
+      background: #1e293b;
+    }
+
+    #camera-area {
+      position: relative;
+      flex: 1;
+      background: #000000;
+    }
+
+    #video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #aim-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 75%;
+      height: 30%;
+      transform: translate(-50%, -50%);
+      border: 3px solid #22c55e;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    #status {
+      padding: 16px;
+      text-align: center;
+      font-size: 16px;
+      background: #1e293b;
+    }
+
+    .status-ok {
+      color: #22c55e;
+    }
+
+    .status-error {
+      color: #f87171;
+    }
+
+    .status-wait {
+      color: #facc15;
+    }
+  </style>
+</head>
+<body>
+  <div id="header">Aegisflow Scanner</div>
+
+  <div id="camera-area">
+    <video id="video" playsinline muted></video>
+    <div id="aim-box"></div>
+  </div>
+
+  <div id="status" class="status-wait">Starting...</div>
+
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <script>
+    const statusEl = document.getElementById('status');
+    const videoEl = document.getElementById('video');
+
+    const params = new URLSearchParams(window.location.search);
+    const pairingCode = params.get('code');
+
+    const DUPLICATE_WINDOW_MS = 2000;
+    const RECONNECT_DELAY_MS = 2000;
+    const FINAL_CLOSE_CODES = [4000, 4001, 4004];
+
+    let socket = null;
+    let cameraStarted = false;
+    let lastCode = '';
+    let lastCodeTime = 0;
+
+    function showStatus(text, kind) {
+      statusEl.textContent = text;
+      statusEl.className = 'status-' + kind;
+    }
+
+    function buildSocketUrl() {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return protocol + '//' + window.location.host + '/ws?role=phone&code=' + encodeURIComponent(pairingCode);
+    }
+
+    function connect() {
+      showStatus('Connecting to the PC...', 'wait');
+      socket = new WebSocket(buildSocketUrl());
+
+      socket.onmessage = function (event) {
+        const message = JSON.parse(event.data);
+
+        if (message.type === 'paired') {
+          showStatus('Connected. Point the camera at a barcode.', 'ok');
+          startCamera();
+        }
+
+        if (message.type === 'sent') {
+          showStatus('Sent: ' + message.barcode, 'ok');
+        }
+
+        if (message.type === 'rejected') {
+          showStatus(message.reason, 'error');
+        }
+      };
+
+      socket.onclose = function (event) {
+        if (FINAL_CLOSE_CODES.includes(event.code)) {
+          showStatus(event.reason || 'Disconnected. Scan the QR code on the PC again.', 'error');
+          return;
+        }
+
+        showStatus('Connection lost. Reconnecting...', 'wait');
+        setTimeout(connect, RECONNECT_DELAY_MS);
+      };
+    }
+
+    function handleScan(text) {
+      const now = Date.now();
+
+      if (text === lastCode && now - lastCodeTime < DUPLICATE_WINDOW_MS) {
+        return;
+      }
+
+      if (!socket || socket.readyState !== WebSocket.OPEN) {
+        return;
+      }
+
+      lastCode = text;
+      lastCodeTime = now;
+
+      socket.send(JSON.stringify({ type: 'scan', barcode: text }));
+
+      if (navigator.vibrate) {
+        navigator.vibrate(100);
+      }
+    }
+
+    async function startCamera() {
+      if (cameraStarted) {
+        return;
+      }
+      cameraStarted = true;
+
+      const reader = new ZXing.BrowserMultiFormatReader();
+      const constraints = { video: { facingMode: 'environment' } };
+
+      try {
+        await reader.decodeFromConstraints(constraints, videoEl, function (result) {
+          if (result) {
+            handleScan(result.getText());
+          }
+        });
+      } catch (error) {
+        cameraStarted = false;
+        showStatus('Could not open the camera. Allow camera access and reload.', 'error');
+      }
+    }
+
+    if (!pairingCode) {
+      showStatus('No pairing code. Scan the QR code on the PC.', 'error');
+    } else {
+      connect();
+    }
+  </script>
+</body>
+</html>

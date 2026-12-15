@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aegisflow PC Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+      color: #0f172a;
+    }
+
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    #token-input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+    }
+
+    #connect-button {
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    #qr-area {
+      margin-top: 12px;
+    }
+
+    #status {
+      font-weight: bold;
+    }
+
+    .scan-row {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .found {
+      color: #15803d;
+    }
+
+    .unknown {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <h2>Aegisflow PC test page</h2>
+
+  <div class="box">
+    <label for="token-input">Paste your login token (from the Postman login response):</label>
+    <input id="token-input" type="text" />
+    <button id="connect-button">Connect</button>
+  </div>
+
+  <div class="box">
+    <div id="status">Not connected.</div>
+    <div id="qr-area"></div>
+  </div>
+
+  <div class="box">
+    <strong>Scanned items</strong>
+    <div id="scan-list"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const tokenInput = document.getElementById('token-input');
+    const connectButton = document.getElementById('connect-button');
+    const statusEl = document.getElementById('status');
+    const qrArea = document.getElementById('qr-area');
+    const scanList = document.getElementById('scan-list');
+
+    const RECONNECT_DELAY_MS = 2000;
+
+    let socket = null;
+    let token = '';
+
+    function showStatus(text) {
+      statusEl.textContent = text;
+    }
+
+    function buildSocketUrl() {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return protocol + '//' + window.location.host + '/ws?role=pc&token=' + encodeURIComponent(token);
+    }
+
+    function showQr(code) {
+      const link = window.location.origin + '/scan?code=' + code;
+
+      qrArea.innerHTML = '';
+      new QRCode(qrArea, { text: link, width: 200, height: 200 });
+    }
+
+    function addScanRow(barcode, text, cssClass) {
+      const row = document.createElement('div');
+      row.className = 'scan-row ' + cssClass;
+      row.textContent = barcode + ' : ' + text;
+      scanList.prepend(row);
+    }
+
+    async function lookupBarcode(barcode) {
+      try {
+        const response = await fetch('/api/barcodes/' + encodeURIComponent(barcode), {
+          headers: { Authorization: 'Bearer ' + token },
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          const unitName = data.scannedUnit ? data.scannedUnit.unit_name : 'default unit';
+          addScanRow(barcode, data.product.name + ' (' + unitName + ')', 'found');
+        } else if (data.unknown) {
+          addScanRow(barcode, 'Unknown barcode. Register this product first.', 'unknown');
+        } else {
+          addScanRow(barcode, data.message || 'Lookup failed.', 'unknown');
+        }
+      } catch (error) {
+        addScanRow(barcode, 'Could not reach the server.', 'unknown');
+      }
+    }
+
+    function connect() {
+      showStatus('Connecting...');
+      socket = new WebSocket(buildSocketUrl());
+
+      socket.onmessage = function (event) {
+        const message = JSON.parse(event.data);
+
+        if (message.type === 'session') {
+          showStatus('Waiting for the phone. Scan this QR code with it.');
+          showQr(message.code);
+        }
+
+        if (message.type === 'phone-connected') {
+          showStatus('Phone connected. Scan a barcode.');
+        }
+
+        if (message.type === 'phone-disconnected') {
+          showStatus('Phone disconnected. Waiting for it to reconnect.');
+        }
+
+        if (message.type === 'scan') {
+          lookupBarcode(message.barcode);
+        }
+      };
+
+      socket.onclose = function (event) {
+        qrArea.innerHTML = '';
+
+        if (event.code === 4003) {
+          showStatus('Invalid token. Log in again in Postman and paste a fresh token.');
+          return;
+        }
+
+        showStatus('Connection lost. Reconnecting...');
+        setTimeout(connect, RECONNECT_DELAY_MS);
+      };
+    }
+
+    connectButton.addEventListener('click', function () {
+      token = tokenInput.value.trim();
+
+      if (!token) {
+        showStatus('Paste your token first.');
+        return;
+      }
+
+      if (socket) {
+        socket.onclose = null;
+        socket.close();
+      }
+
+      connect();
+    });
+  </script>
+</body>
+</html>

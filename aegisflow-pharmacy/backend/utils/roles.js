@@ -1,0 +1,1 @@
+export const canSeeCost = (user) => user.roles.includes('admin') || user.roles.includes('pharmacist');
