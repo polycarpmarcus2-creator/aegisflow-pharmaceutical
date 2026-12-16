@@ -21,7 +21,7 @@ export const lookupBarcode = asyncHandler(async (req, res) => {
   const found = await findByBarcode(code);
 
   if (!found) {
-    const onlineLookup = await enrichUnknownBarcode(code);
+    const onlineLookup = req.query.enrich === '1' ? await enrichUnknownBarcode(code) : null;
     return res.json({
       message: 'Unknown barcode. Register this product first.',
       unknown: true,

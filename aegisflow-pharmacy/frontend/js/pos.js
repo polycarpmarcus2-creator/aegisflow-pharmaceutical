@@ -195,21 +195,22 @@ async function addScannedBarcode(barcode) {
   }
   setScannerLive('Barcode received · looking it up', 'active');
   try {
-    const data = await api(`/barcodes/${encodeURIComponent(code)}`);
+    const data = await api(`/barcodes/${encodeURIComponent(code)}?enrich=1`);
     if (data.unknown) {
-      showBarcodeLookup(code, data.onlineLookup);
-      return;
+      return showBarcodeLookup(code, data.onlineLookup);
     }
     if (!data.product) throw new Error(data.message || 'This barcode is not registered to a medicine.');
     if (!await addProduct(data.product.id, 1, data.scannedUnit?.id || null)) throw new Error('Medicine could not be added to this sale.');
     $('results').innerHTML = `<div class="scan-success"><span>✓</span><div><b>${data.product.name}</b><small>Barcode ${code} added to this sale</small></div></div>`;
     $('search').value = '';
     setScannerLive('Barcode scanned · added to sale', 'live', 6000);
+    return { status: 'added', productName: data.product.name };
   } catch (error) {
     setScannerLive('Scan failed · check barcode or connection', 'error', 8000);
     show(error.message);
     $('search').value = code;
     $('search').focus();
+    return { status: 'error', message: error.message };
   }
 }
 
@@ -230,8 +231,8 @@ function showBarcodeLookup(code, lookup) {
         ? 'Online lookup is briefly paused. Try again shortly.'
         : 'No matching product details were found in the online catalog.';
     $('#results').innerHTML = `<div class="online-lookup-result"><span class="online-lookup-kicker">BARCODE NOT IN YOUR CATALOG</span><h3>${escapeHtml(code)}</h3><p>${escapeHtml(message)} Check the package or register this barcode to a product.</p></div>`;
-    setScannerLive(lookup?.status === 'not_found' ? 'No online product match' : 'Online lookup unavailable', lookup?.status === 'not_found' ? 'error' : 'error', 8000);
-    return;
+    setScannerLive(lookup?.status === 'not_found' ? 'No online product match' : 'Online lookup unavailable', 'error', 8000);
+    return { status: lookup?.status === 'not_found' ? 'not_found' : 'error', message };
   }
 
   const isHealthRelated = ['medicine', 'health_related'].includes(classification?.type);
@@ -247,6 +248,7 @@ function showBarcodeLookup(code, lookup) {
   const confidence = classification?.confidence || 'low';
   $('#results').innerHTML = `<article class="online-lookup-result"><span class="online-lookup-kicker">ONLINE MATCH · NOT IN YOUR CATALOG</span><div class="online-lookup-heading"><h3>${escapeHtml(product.name || 'Unnamed product')}</h3><span class="online-lookup-classification ${isHealthRelated ? 'health' : 'retail'}">${escapeHtml(category)}</span></div>${detail ? `<p class="online-lookup-detail">${escapeHtml(detail)}</p>` : ''}<p>${escapeHtml(summary)}</p><small>${escapeHtml(classificationMethod)} · ${escapeHtml(confidence)} confidence</small><div class="online-lookup-links">${sourceLink}${ppbLink}</div><p class="online-lookup-note">Online data can be incomplete. Check the physical label and verify health products with the official register. This item was not added to the sale.</p></article>`;
   setScannerLive(isHealthRelated ? 'Health product found · verify before sale' : 'Product identified · not added to sale', 'active', 8000);
+  return { status: 'identified', productName: product.name || 'Online product', message: category };
 }
 
 // Most USB/Bluetooth scanners act like a keyboard and finish each code with Enter.
@@ -349,7 +351,21 @@ async function pollPhoneScanner() {
     for (const scan of result.scans || []) {
       setPairStatus(`Received barcode ${scan.barcode}. Looking it up…`);
       setScannerLive('Barcode received · looking it up', 'active');
-      await addScannedBarcode(scan.barcode);
+      const outcome = await addScannedBarcode(scan.barcode);
+      if (scan.scanId) {
+        try {
+          await api(`/scanners/sessions/${encodeURIComponent(sessionCode)}/scans/${encodeURIComponent(scan.scanId)}/result`, {
+            method: 'POST',
+            body: outcome || { status: 'error', message: 'The POS could not confirm this scan.' },
+          });
+          if (outcome?.status === 'added') setPairStatus(`✓ ${outcome.productName} added to this sale.`);
+          else if (outcome?.status === 'identified') setPairStatus(`✓ ${outcome.productName} identified online; verify it on the POS.`);
+          else if (outcome?.status === 'not_found') setPairStatus('Barcode read, but no product match was found.');
+          else if (outcome?.status === 'error') setPairStatus(outcome.message || 'Barcode read, but the POS could not add it.');
+        } catch (error) {
+          setPairStatus(`Barcode received, but confirmation failed: ${error.message}`);
+        }
+      }
     }
   } catch (error) {
     if (pairingSessionCode !== sessionCode) return;
@@ -375,7 +391,7 @@ async function connectPhoneScanner() {
     setPairStatus('Ready to pair. Scan with the phone camera.');
     setScannerLive('Phone scanner ready to pair', 'pending');
     await pollPhoneScanner();
-    pairingPollTimer = window.setInterval(pollPhoneScanner, 1200);
+    pairingPollTimer = window.setInterval(pollPhoneScanner, 700);
   } catch (error) {
     setPairStatus(error.message || 'Could not create a scanner pairing code.');
     setScannerLive('Phone scanner setup failed', 'error');

@@ -4,7 +4,9 @@ import {
   closeScannerSession,
   connectPhoneScanner,
   createScannerSession,
+  acknowledgeScannerScan,
   disconnectPhoneScanner,
+  getScannerScanResult,
   pollScannerSession,
   receiveScannerCode,
 } from '../controllers/scannerController.js';
@@ -16,6 +18,8 @@ router.get('/sessions/:code/poll', authenticate, pollScannerSession);
 router.delete('/sessions/:code', authenticate, closeScannerSession);
 router.post('/sessions/:code/connect', connectPhoneScanner);
 router.post('/sessions/:code/disconnect', disconnectPhoneScanner);
+router.get('/sessions/:code/scans/:scanId/result', getScannerScanResult);
+router.post('/sessions/:code/scans/:scanId/result', authenticate, acknowledgeScannerScan);
 router.post('/sessions/:code/scans', receiveScannerCode);
 
 export default router;

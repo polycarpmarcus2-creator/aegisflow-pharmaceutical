@@ -16,6 +16,7 @@ export const createSession = (userId, pcSocket = null) => {
     phoneSocket: null,
     phoneConnected: false,
     scanQueue: [],
+    scanResults: new Map(),
     pairedOnce: false,
     createdAt: Date.now(),
   });
@@ -75,15 +76,33 @@ export const disconnectPhoneHttp = (code) => {
   return true;
 };
 
-export const queueScannerCode = (code, barcode) => {
+export const queueScannerCode = (code, barcode, scanId = randomBytes(12).toString('hex')) => {
   const session = connectPhoneHttp(code);
   if (!session) return null;
   if (session.scanQueue.length >= MAX_QUEUED_SCANS) session.scanQueue.shift();
-  session.scanQueue.push({ barcode, receivedAt: Date.now() });
-  return session;
+  session.scanQueue.push({ scanId, barcode, receivedAt: Date.now() });
+  return { session, scanId };
 };
 
 export const takeScannerCodes = (session) => session.scanQueue.splice(0, session.scanQueue.length);
+
+export const saveScannerResult = (code, scanId, result) => {
+  const session = findSession(code);
+  if (!session) return false;
+  const now = Date.now();
+  for (const [id, entry] of session.scanResults) {
+    if (now - entry.completedAt > 60_000) session.scanResults.delete(id);
+  }
+  session.scanResults.set(scanId, { ...result, completedAt: now });
+  return true;
+};
+
+export const getScannerResult = (code, scanId) => {
+  const session = findSession(code);
+  if (!session) return null;
+  const result = session.scanResults.get(scanId);
+  return result || { status: 'pending' };
+};
 
 export const removeSession = (code) => {
   const session = sessions.get(code);

@@ -12,7 +12,7 @@
       color: #ffffff;
       display: flex;
       flex-direction: column;
-      height: 100vh;
+      height: 100dvh;
     }
 
     #header {
@@ -43,25 +43,36 @@
       border: 3px solid #22c55e;
       border-radius: 12px;
       pointer-events: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    #aim-box.scan-found {
+      border-color: #86efac;
+      box-shadow: 0 0 0 999px #16a34a33, 0 0 28px #22c55e;
     }
 
     #status {
       padding: 16px;
       text-align: center;
-      font-size: 16px;
+      font-size: 18px;
+      font-weight: 700;
       background: #1e293b;
+      min-height: 28px;
     }
 
     .status-ok {
-      color: #22c55e;
+      color: #bbf7d0;
+      background: #14532d !important;
     }
 
     .status-error {
       color: #f87171;
+      background: #451a1a !important;
     }
 
     .status-wait {
-      color: #facc15;
+      color: #fde68a;
+      background: #422006 !important;
     }
   </style>
 </head>
@@ -73,22 +84,23 @@
     <div id="aim-box"></div>
   </div>
 
-  <div id="status" class="status-wait">Starting...</div>
+  <div id="status" class="status-wait" role="status" aria-live="polite">Connecting to the POS…</div>
 
   <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'"></script>
   <script>
     const statusEl = document.getElementById('status');
     const videoEl = document.getElementById('video');
     const pairingCode = new URLSearchParams(window.location.search).get('code');
-    const DUPLICATE_WINDOW_MS = 2000;
-    let lastCode = '';
-    let lastCodeTime = 0;
+    let lastVisibleCode = '';
+    let lastVisibleAt = 0;
     let cameraStarted = false;
     let scanInFlight = false;
+    let latestScanId = null;
 
     function showStatus(text, kind) {
       statusEl.textContent = text;
       statusEl.className = 'status-' + kind;
+      document.getElementById('aim-box').classList.toggle('scan-found', kind === 'ok' && text.startsWith('✓'));
     }
 
     function sessionUrl(action) {
@@ -107,21 +119,50 @@
     }
 
     async function handleScan(text) {
-      const now = Date.now();
-      if (scanInFlight || (text === lastCode && now - lastCodeTime < DUPLICATE_WINDOW_MS)) return;
-      lastCode = text;
-      lastCodeTime = now;
+      if (scanInFlight) return;
       scanInFlight = true;
-      showStatus('Sending barcode…', 'wait');
+      const scanId = window.crypto?.randomUUID?.() || (Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+      latestScanId = scanId;
+      showStatus('Barcode detected · sending to POS…', 'wait');
+      if (navigator.vibrate) navigator.vibrate(45);
       try {
-        await post('scans', { barcode: text });
-        showStatus('Sent: ' + text, 'ok');
-        if (navigator.vibrate) navigator.vibrate(100);
+        await post('scans', { barcode: text, scanId });
+        showStatus('Barcode received · confirming sale update…', 'wait');
+        confirmPosResult(scanId, text);
       } catch (error) {
-        showStatus(error.message, 'error');
+        showStatus('Scan failed · ' + error.message, 'error');
       } finally {
         scanInFlight = false;
       }
+    }
+
+    async function confirmPosResult(scanId, barcode) {
+      const deadline = Date.now() + 7500;
+      while (Date.now() < deadline && latestScanId === scanId) {
+        try {
+          const response = await fetch(sessionUrl('scans/' + encodeURIComponent(scanId) + '/result'), { cache: 'no-store' });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.message || 'Could not confirm the POS result.');
+          if (result.status !== 'pending') {
+            if (result.status === 'added') {
+              showStatus('✓ Added to sale · ' + (result.productName || barcode), 'ok');
+              if (navigator.vibrate) navigator.vibrate([70, 45, 100]);
+            } else if (result.status === 'identified') {
+              showStatus('✓ Identified · ' + (result.productName || barcode) + ' · check POS', 'ok');
+              if (navigator.vibrate) navigator.vibrate(100);
+            } else if (result.status === 'not_found') {
+              showStatus('Barcode read · no product match found', 'error');
+            } else {
+              showStatus('Barcode read · ' + (result.message || 'POS could not add this item'), 'error');
+            }
+            return;
+          }
+        } catch (error) {
+          if (latestScanId === scanId) showStatus('Barcode sent · waiting for POS confirmation', 'wait');
+        }
+        await new Promise((resolve) => window.setTimeout(resolve, 350));
+      }
+      if (latestScanId === scanId) showStatus('Barcode sent to POS · still waiting for confirmation', 'wait');
     }
 
     async function startCamera() {
@@ -135,14 +176,38 @@
         return;
       }
       cameraStarted = true;
-      const reader = new ZXing.BrowserMultiFormatReader();
+      const hints = new Map();
+      if (ZXing.DecodeHintType?.POSSIBLE_FORMATS && ZXing.BarcodeFormat) {
+        hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [
+          ZXing.BarcodeFormat.EAN_13,
+          ZXing.BarcodeFormat.EAN_8,
+          ZXing.BarcodeFormat.UPC_A,
+          ZXing.BarcodeFormat.UPC_E,
+          ZXing.BarcodeFormat.CODE_128,
+          ZXing.BarcodeFormat.ITF,
+          ZXing.BarcodeFormat.DATA_MATRIX,
+          ZXing.BarcodeFormat.QR_CODE,
+        ].filter((format) => format !== undefined));
+      }
+      const reader = new ZXing.BrowserMultiFormatReader(hints, 120);
       try {
-        await reader.decodeFromConstraints({ video: { facingMode: 'environment' } }, videoEl, (result) => {
-          if (result) handleScan(result.getText());
+        await reader.decodeFromConstraints({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } }, audio: false }, videoEl, (result) => {
+          const now = Date.now();
+          if (result) {
+            const barcode = result.getText();
+            lastVisibleAt = now;
+            if (barcode !== lastVisibleCode && !scanInFlight) {
+              lastVisibleCode = barcode;
+              handleScan(barcode);
+            }
+          } else if (lastVisibleCode && now - lastVisibleAt > 850) {
+            lastVisibleCode = '';
+          }
         });
+        showStatus('Camera live · center barcode in the green frame', 'ok');
       } catch (error) {
         cameraStarted = false;
-        showStatus(error.name === 'NotAllowedError' ? 'Camera permission was blocked. Allow camera access and reload.' : 'Could not open the camera. Allow camera access and reload.', 'error');
+        showStatus(error.name === 'NotAllowedError' ? 'Camera permission blocked · allow camera access and reload' : 'Could not open camera · allow access and reload', 'error');
       }
     }
 
@@ -150,7 +215,7 @@
       showStatus('No pairing code. Scan the QR code on the PC.', 'error');
     } else {
       post('connect').then(() => {
-        showStatus('Phone connected. Point the camera at a barcode.', 'ok');
+        showStatus('Phone paired · opening camera…', 'wait');
         startCamera();
       }).catch((error) => showStatus(error.message, 'error'));
       window.addEventListener('pagehide', () => {
