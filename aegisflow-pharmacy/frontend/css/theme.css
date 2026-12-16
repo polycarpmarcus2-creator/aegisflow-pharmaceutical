@@ -40,6 +40,19 @@ body { color: var(--ink); font-size: 14px; }
 .scan-success b,.scan-success small { display:block; }
 .scan-success b { color:#334537; font-size:13px; }
 .scan-success small { color:#69816d; font-size:11px; margin-top:3px; }
+.online-lookup-result { grid-column:1/-1; padding:20px; border:1px solid #e4d5c8; border-radius:12px; background:linear-gradient(145deg,#fff,#fbf7f2); }
+.online-lookup-kicker { display:block; margin-bottom:8px; color:#8f5639; font-size:10px; font-weight:700; letter-spacing:.1em; }
+.online-lookup-heading { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.online-lookup-heading h3 { margin:0; color:#342b28; font-size:19px; }
+.online-lookup-classification { padding:5px 8px; border-radius:999px; background:#fff4dc; color:#966517; font-size:11px; font-weight:700; }
+.online-lookup-classification.health { background:#fff4dc; color:#966517; }
+.online-lookup-classification.retail { background:#eef1f4; color:#596572; }
+.online-lookup-result p { margin:9px 0; color:#675b55; font-size:13px; }
+.online-lookup-result .online-lookup-detail { color:#384650; font-weight:600; }
+.online-lookup-result>small { color:#82756d; font-size:11px; }
+.online-lookup-links { display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; }
+.online-lookup-links a { color:#087e72; font-size:12px; font-weight:600; }
+.online-lookup-result .online-lookup-note { padding-top:9px; border-top:1px solid #eee5df; color:#83756d; font-size:11px; }
 .scanner-overlay[hidden] { display:none !important; }
 .scanner-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px; background:#18201fd1; backdrop-filter:blur(4px); }
 .scanner-card { position:relative; width:min(460px,100%); padding:25px; border:1px solid #e9e2dd; border-radius:17px; background:#fff; box-shadow:0 24px 80px #10181855; }

@@ -3,6 +3,7 @@ import AppError from '../utils/AppError.js';
 import { checkBarcodeFields, cleanBarcode } from '../utils/barcodeValidation.js';
 import { findProductById } from '../models/productModel.js';
 import { findUnitById } from '../models/unitModel.js';
+import { enrichUnknownBarcode } from '../services/barcodeEnrichmentService.js';
 import {
   addBarcode,
   deleteBarcode,
@@ -20,10 +21,12 @@ export const lookupBarcode = asyncHandler(async (req, res) => {
   const found = await findByBarcode(code);
 
   if (!found) {
-    return res.status(404).json({
+    const onlineLookup = await enrichUnknownBarcode(code);
+    return res.json({
       message: 'Unknown barcode. Register this product first.',
       unknown: true,
       barcode: code,
+      onlineLookup,
     });
   }
 

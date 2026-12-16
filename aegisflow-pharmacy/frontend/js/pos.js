@@ -196,6 +196,10 @@ async function addScannedBarcode(barcode) {
   setScannerLive('Barcode received · looking it up', 'active');
   try {
     const data = await api(`/barcodes/${encodeURIComponent(code)}`);
+    if (data.unknown) {
+      showBarcodeLookup(code, data.onlineLookup);
+      return;
+    }
     if (!data.product) throw new Error(data.message || 'This barcode is not registered to a medicine.');
     if (!await addProduct(data.product.id, 1, data.scannedUnit?.id || null)) throw new Error('Medicine could not be added to this sale.');
     $('results').innerHTML = `<div class="scan-success"><span>✓</span><div><b>${data.product.name}</b><small>Barcode ${code} added to this sale</small></div></div>`;
@@ -207,6 +211,42 @@ async function addScannedBarcode(barcode) {
     $('search').value = code;
     $('search').focus();
   }
+}
+
+function showBarcodeLookup(code, lookup) {
+  const product = lookup?.product;
+  const classification = lookup?.classification;
+  const labels = {
+    medicine: 'Possible medicine',
+    health_related: 'Health related',
+    non_health: 'Not medicine or health related',
+    unknown: 'Could not classify',
+  };
+  $('search').value = code;
+  if (!product) {
+    const message = lookup?.status === 'unavailable'
+      ? 'Online product lookup is unavailable right now.'
+      : lookup?.status === 'rate_limited'
+        ? 'Online lookup is briefly paused. Try again shortly.'
+        : 'No matching product details were found in the online catalog.';
+    $('#results').innerHTML = `<div class="online-lookup-result"><span class="online-lookup-kicker">BARCODE NOT IN YOUR CATALOG</span><h3>${escapeHtml(code)}</h3><p>${escapeHtml(message)} Check the package or register this barcode to a product.</p></div>`;
+    setScannerLive(lookup?.status === 'not_found' ? 'No online product match' : 'Online lookup unavailable', lookup?.status === 'not_found' ? 'error' : 'error', 8000);
+    return;
+  }
+
+  const isHealthRelated = ['medicine', 'health_related'].includes(classification?.type);
+  const detail = [product.brand, product.genericName, product.quantity].filter(Boolean).join(' · ');
+  const category = classification?.type ? labels[classification.type] || labels.unknown : labels.unknown;
+  const classificationMethod = classification?.aiEnabled
+    ? classification.aiFallback ? 'AI unavailable · catalog fallback' : 'AI classification'
+    : 'AI not configured · catalog fallback';
+  const sourceUrl = /^https:\/\/[a-z0-9.-]+\.org\//i.test(product.sourceUrl || '') ? product.sourceUrl : '';
+  const sourceLink = sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">View ${escapeHtml(product.sourceName || 'catalog')} record ↗</a>` : '';
+  const ppbLink = isHealthRelated ? '<a href="https://ppb.go.ke/products" target="_blank" rel="noopener noreferrer">Check Kenya PPB register ↗</a>' : '';
+  const summary = classification?.summary || 'Online catalog details found. Verify the package before use.';
+  const confidence = classification?.confidence || 'low';
+  $('#results').innerHTML = `<article class="online-lookup-result"><span class="online-lookup-kicker">ONLINE MATCH · NOT IN YOUR CATALOG</span><div class="online-lookup-heading"><h3>${escapeHtml(product.name || 'Unnamed product')}</h3><span class="online-lookup-classification ${isHealthRelated ? 'health' : 'retail'}">${escapeHtml(category)}</span></div>${detail ? `<p class="online-lookup-detail">${escapeHtml(detail)}</p>` : ''}<p>${escapeHtml(summary)}</p><small>${escapeHtml(classificationMethod)} · ${escapeHtml(confidence)} confidence</small><div class="online-lookup-links">${sourceLink}${ppbLink}</div><p class="online-lookup-note">Online data can be incomplete. Check the physical label and verify health products with the official register. This item was not added to the sale.</p></article>`;
+  setScannerLive(isHealthRelated ? 'Health product found · verify before sale' : 'Product identified · not added to sale', 'active', 8000);
 }
 
 // Most USB/Bluetooth scanners act like a keyboard and finish each code with Enter.
