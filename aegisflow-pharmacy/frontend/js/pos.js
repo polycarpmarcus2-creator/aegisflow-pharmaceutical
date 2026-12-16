@@ -1,4 +1,4 @@
-import { api, getApiBase, getUser, getToken, logout } from './api.js';
+import { api, getApiBase, getUser, logout } from './api.js';
 import { attachProfilePicture } from './profile-picture.js';
 import { mountThemeToggle } from './theme-toggle.js';
 
@@ -232,54 +232,56 @@ async function stopCameraScanner() {
   cameraStream = null;
   $('#scannerVideo').srcObject = null;
 }
-let pairingSocket = null;
 let pairingRequested = false;
+let pairingSessionCode = null;
+let pairingPollTimer = null;
+let pairingPollBusy = false;
 function setPairStatus(message) { $('#pairStatus').textContent = message; }
-function connectPhoneScanner() {
-  if (pairingSocket && pairingSocket.readyState <= WebSocket.OPEN) {
-    pairingSocket.close();
-    pairingSocket = null;
-  }
-  const apiOrigin = new URL(getApiBase(), window.location.href);
-  const wsProtocol = apiOrigin.protocol === 'https:' ? 'wss:' : 'ws:';
-  pairingSocket = new WebSocket(`${wsProtocol}//${apiOrigin.host}/ws?role=pc&token=${encodeURIComponent(getToken() || '')}`);
-  setScannerLive('Connecting phone scanner…', 'pending');
-  setPairStatus('Connecting to scanner service…');
-  pairingSocket.onmessage = async (event) => {
-    let message;
-    try { message = JSON.parse(event.data); } catch { return; }
-    if (message.type === 'session') {
-      const phoneUrl = `${apiOrigin.origin}/scan?code=${encodeURIComponent(message.code)}`;
-      $('#pairQr').innerHTML = '';
-      if (window.QRCode) new QRCode($('#pairQr'), { text: phoneUrl, width: 176, height: 176 });
-      else $('#pairQr').innerHTML = `<a href="${escapeHtml(phoneUrl)}" target="_blank" rel="noopener">Open phone scanner</a>`;
-      $('#pairQr').dataset.phoneUrl = phoneUrl;
-      setPairStatus('Ready to pair. Scan with the phone camera.');
-      setScannerLive('Phone scanner ready to pair', 'pending');
+async function pollPhoneScanner() {
+  if (!pairingSessionCode || pairingPollBusy) return;
+  pairingPollBusy = true;
+  const sessionCode = pairingSessionCode;
+  try {
+    const result = await api(`/scanners/sessions/${encodeURIComponent(sessionCode)}/poll`);
+    if (pairingSessionCode !== sessionCode) return;
+    if (result.phoneConnected) {
+      setPairStatus('Phone connected. Scan a medicine barcode.');
+      setScannerLive('Phone scanner live', 'live');
     }
-    if (message.type === 'phone-connected') { setPairStatus('Phone connected. Scan a medicine barcode.'); setScannerLive('Phone scanner live', 'live'); }
-    if (message.type === 'phone-disconnected') { setPairStatus('Phone disconnected. Scan the QR code to reconnect.'); setScannerLive('Phone disconnected · scan to reconnect', 'pending'); }
-    if (message.type === 'scan') {
-      setPairStatus(`Received barcode ${message.barcode}. Looking it up…`);
+    for (const scan of result.scans || []) {
+      setPairStatus(`Received barcode ${scan.barcode}. Looking it up…`);
       setScannerLive('Barcode received · looking it up', 'active');
-      await addScannedBarcode(message.barcode);
+      await addScannedBarcode(scan.barcode);
     }
-  };
-  pairingSocket.onopen = () => {
-    window.setTimeout(() => {
-      if (pairingSocket?.readyState === WebSocket.OPEN && !$('#pairQr').dataset.phoneUrl) {
-        setPairStatus('Connected to the backend, waiting for a pairing code. Try closing and reopening the scanner.');
-        setScannerLive('Backend online · pairing code missing', 'error');
-      }
-    }, 6000);
-  };
-  pairingSocket.onerror = () => { setPairStatus('Could not connect. Confirm the backend is running and redeploy its WebSocket support.'); setScannerLive('Phone scanner connection failed', 'error'); };
-  pairingSocket.onclose = (event) => {
-    if (event.code === 4003) { setPairStatus('Your login session expired. Sign in again, then reopen the scanner.'); setScannerLive('Session expired · sign in again', 'error'); }
-    else if (event.code === 4002) { setPairStatus('The backend does not recognize the phone scanner WebSocket route.'); setScannerLive('Backend scanner route unavailable', 'error'); }
-    else if (event.code === 4004) { setPairStatus('This pairing code expired. Close the scanner and open it again to create a new code.'); setScannerLive('Pairing code expired · reopen scanner', 'error'); }
-    else if (event.code === 1006) { setPairStatus('Scanner connection dropped. Check the backend URL and WebSocket support, then reopen the scanner.'); setScannerLive('Phone scanner connection dropped', 'error'); }
-  };
+  } catch (error) {
+    if (pairingSessionCode !== sessionCode) return;
+    setPairStatus(error.message || 'Could not reach the scanner service.');
+    setScannerLive('Phone scanner service unavailable', 'error');
+  } finally {
+    if (pairingSessionCode === sessionCode) pairingPollBusy = false;
+  }
+}
+async function connectPhoneScanner() {
+  if (pairingSessionCode) return;
+  const apiOrigin = new URL(getApiBase(), window.location.href);
+  setScannerLive('Connecting phone scanner…', 'pending');
+  setPairStatus('Creating a secure pairing code…');
+  try {
+    const session = await api('/scanners/sessions', { method: 'POST', body: {} });
+    pairingSessionCode = session.code;
+    const phoneUrl = `${apiOrigin.origin}/scan?code=${encodeURIComponent(session.code)}`;
+    $('#pairQr').innerHTML = '';
+    if (window.QRCode) new QRCode($('#pairQr'), { text: phoneUrl, width: 176, height: 176 });
+    else $('#pairQr').innerHTML = `<a href="${escapeHtml(phoneUrl)}" target="_blank" rel="noopener">Open phone scanner</a>`;
+    $('#pairQr').dataset.phoneUrl = phoneUrl;
+    setPairStatus('Ready to pair. Scan with the phone camera.');
+    setScannerLive('Phone scanner ready to pair', 'pending');
+    await pollPhoneScanner();
+    pairingPollTimer = window.setInterval(pollPhoneScanner, 1200);
+  } catch (error) {
+    setPairStatus(error.message || 'Could not create a scanner pairing code.');
+    setScannerLive('Phone scanner setup failed', 'error');
+  }
 }
 $('#phoneScannerToggle').onclick = () => {
   const panel = $('#phoneScannerPanel');
@@ -353,8 +355,15 @@ $('#openScanner').onclick = () => { $('#scannerOverlay').hidden = false; startCa
 $('#retryScanner').onclick = startCameraScanner;
 $('#closeScanner').onclick = async () => {
   await stopCameraScanner();
-  pairingSocket?.close();
-  pairingSocket = null;
+  if (pairingPollTimer) window.clearInterval(pairingPollTimer);
+  pairingPollTimer = null;
+  const code = pairingSessionCode;
+  pairingSessionCode = null;
+  pairingPollBusy = false;
+  if (code) api(`/scanners/sessions/${encodeURIComponent(code)}`, { method: 'DELETE' }).catch(() => {});
+  $('#pairQr').innerHTML = '';
+  $('#pairQr').dataset.phoneUrl = '';
+  $('#phoneScannerPanel').hidden = true;
   pairingRequested = false;
   $('#scannerOverlay').hidden = true;
   setScannerLive('Scanner input ready', 'ready');

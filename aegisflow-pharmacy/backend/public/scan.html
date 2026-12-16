@@ -79,108 +79,84 @@
   <script>
     const statusEl = document.getElementById('status');
     const videoEl = document.getElementById('video');
-
-    const params = new URLSearchParams(window.location.search);
-    const pairingCode = params.get('code');
-
+    const pairingCode = new URLSearchParams(window.location.search).get('code');
     const DUPLICATE_WINDOW_MS = 2000;
-    const RECONNECT_DELAY_MS = 2000;
-    const FINAL_CLOSE_CODES = [4000, 4001, 4004];
-
-    let socket = null;
-    let cameraStarted = false;
     let lastCode = '';
     let lastCodeTime = 0;
+    let cameraStarted = false;
+    let scanInFlight = false;
 
     function showStatus(text, kind) {
       statusEl.textContent = text;
       statusEl.className = 'status-' + kind;
     }
 
-    function buildSocketUrl() {
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      return protocol + '//' + window.location.host + '/ws?role=phone&code=' + encodeURIComponent(pairingCode);
+    function sessionUrl(action) {
+      return window.location.origin + '/api/scanners/sessions/' + encodeURIComponent(pairingCode) + '/' + action;
     }
 
-    function connect() {
-      showStatus('Connecting to the PC...', 'wait');
-      socket = new WebSocket(buildSocketUrl());
-
-      socket.onmessage = function (event) {
-        const message = JSON.parse(event.data);
-
-        if (message.type === 'paired') {
-          showStatus('Connected. Point the camera at a barcode.', 'ok');
-          startCamera();
-        }
-
-        if (message.type === 'sent') {
-          showStatus('Sent: ' + message.barcode, 'ok');
-        }
-
-        if (message.type === 'rejected') {
-          showStatus(message.reason, 'error');
-        }
-      };
-
-      socket.onclose = function (event) {
-        if (FINAL_CLOSE_CODES.includes(event.code)) {
-          showStatus(event.reason || 'Disconnected. Scan the QR code on the PC again.', 'error');
-          return;
-        }
-
-        showStatus('Connection lost. Reconnecting...', 'wait');
-        setTimeout(connect, RECONNECT_DELAY_MS);
-      };
+    async function post(action, body = {}) {
+      const response = await fetch(sessionUrl(action), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || 'Could not reach the POS scanner session.');
+      return data;
     }
 
-    function handleScan(text) {
+    async function handleScan(text) {
       const now = Date.now();
-
-      if (text === lastCode && now - lastCodeTime < DUPLICATE_WINDOW_MS) {
-        return;
-      }
-
-      if (!socket || socket.readyState !== WebSocket.OPEN) {
-        return;
-      }
-
+      if (scanInFlight || (text === lastCode && now - lastCodeTime < DUPLICATE_WINDOW_MS)) return;
       lastCode = text;
       lastCodeTime = now;
-
-      socket.send(JSON.stringify({ type: 'scan', barcode: text }));
-
-      if (navigator.vibrate) {
-        navigator.vibrate(100);
+      scanInFlight = true;
+      showStatus('Sending barcode…', 'wait');
+      try {
+        await post('scans', { barcode: text });
+        showStatus('Sent: ' + text, 'ok');
+        if (navigator.vibrate) navigator.vibrate(100);
+      } catch (error) {
+        showStatus(error.message, 'error');
+      } finally {
+        scanInFlight = false;
       }
     }
 
     async function startCamera() {
-      if (cameraStarted) {
+      if (cameraStarted) return;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        showStatus('Open this scanner from the secure HTTPS pairing link.', 'error');
+        return;
+      }
+      if (!window.ZXing?.BrowserMultiFormatReader) {
+        showStatus('Barcode reader could not load. Check the internet connection and reload.', 'error');
         return;
       }
       cameraStarted = true;
-
       const reader = new ZXing.BrowserMultiFormatReader();
-      const constraints = { video: { facingMode: 'environment' } };
-
       try {
-        await reader.decodeFromConstraints(constraints, videoEl, function (result) {
-          if (result) {
-            handleScan(result.getText());
-          }
+        await reader.decodeFromConstraints({ video: { facingMode: 'environment' } }, videoEl, (result) => {
+          if (result) handleScan(result.getText());
         });
       } catch (error) {
         cameraStarted = false;
-        showStatus('Could not open the camera. Allow camera access and reload.', 'error');
+        showStatus(error.name === 'NotAllowedError' ? 'Camera permission was blocked. Allow camera access and reload.' : 'Could not open the camera. Allow camera access and reload.', 'error');
       }
     }
 
     if (!pairingCode) {
       showStatus('No pairing code. Scan the QR code on the PC.', 'error');
     } else {
-      connect();
+      post('connect').then(() => {
+        showStatus('Phone connected. Point the camera at a barcode.', 'ok');
+        startCamera();
+      }).catch((error) => showStatus(error.message, 'error'));
+      window.addEventListener('pagehide', () => {
+        navigator.sendBeacon(sessionUrl('disconnect'), new Blob([], { type: 'text/plain' }));
+      });
     }
-  </script>
+  </script>t>
 </body>
 </html>
