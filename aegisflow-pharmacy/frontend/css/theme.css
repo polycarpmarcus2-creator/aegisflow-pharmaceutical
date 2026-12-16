@@ -99,10 +99,22 @@ body { color: var(--ink); font-size: 14px; }
 .login-footnote { margin: 18px 0; color: #978b84; font-size: 11px; text-align: center; }
 .password-control button { color: #963f2c; font: 600 12px 'DM Sans', sans-serif; }
 .login-brand img { width:46px; height:46px; object-fit:cover; border:1px solid #b98b5c; border-radius:13px; box-shadow:0 5px 16px #151e2a20; }
-.app-splash { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; background:#f5f4f2; opacity:1; transition:opacity .3s ease; }
+.app-splash { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; background:#0c1421; opacity:1; transition:opacity .35s ease; }
 .app-splash.leaving { opacity:0; pointer-events:none; }
 .splash-card { display:flex; flex-direction:column; align-items:center; gap:15px; color:#69584e; font-size:13px; font-weight:600; }
+.splash-card { color:#d7e0e9; font-size:14px; letter-spacing:.02em; }
 .splash-card img { width:142px; height:142px; object-fit:cover; border:1px solid #d8c5a5; border-radius:24px; box-shadow:0 14px 38px #17202a24; }
+.splash-art { position:relative; width:190px; aspect-ratio:1; overflow:hidden; border:1px solid #344253; border-radius:25px; background:#0c1421; box-shadow:0 18px 50px #0006; }
+.splash-art .splash-raster { position:absolute; inset:0; z-index:1; width:100%; height:100%; border:0; border-radius:inherit; object-fit:cover; opacity:0; animation:splash-logo-reveal .9s ease 1.55s forwards; }
+.splash-line-art { position:absolute; inset:0; z-index:2; width:100%; height:100%; overflow:visible; animation:splash-lines-away .55s ease 1.75s forwards; }
+.splash-draw { fill:none; stroke-dasharray:1000; stroke-dashoffset:1000; stroke-linecap:round; stroke-linejoin:round; animation:splash-trace 1.05s cubic-bezier(.25,1,.5,1) forwards; }
+.splash-shield { stroke:#e4e9ed; stroke-width:6; }
+.splash-rim { stroke:#bd8c3b; stroke-width:2.2; animation-delay:.16s; }
+.splash-monogram { stroke:#f0f3f6; stroke-width:7; animation-delay:.34s; }
+.splash-swoosh { stroke:#00d2ff; stroke-width:9; animation-duration:.95s; animation-delay:.7s; }
+@keyframes splash-trace { to { stroke-dashoffset:0; } }
+@keyframes splash-logo-reveal { to { opacity:1; } }
+@keyframes splash-lines-away { to { opacity:0; } }
 .splash-card i { position:relative; width:160px; height:3px; overflow:hidden; border-radius:99px; background:#e5ded8; }
 .splash-card i::after { content:''; position:absolute; inset:0 auto 0 -45%; width:45%; border-radius:inherit; background:linear-gradient(90deg,#a34f34,#bd8c3b); animation:splash-progress 1.1s ease-in-out infinite; }
 @keyframes splash-progress { to { left:100%; } }
@@ -128,6 +140,8 @@ body { color: var(--ink); font-size: 14px; }
 .signout-button { color:#b4c0cb; }
 .main-area { margin-left:216px; background:#f4f6f8; }
 .page-head { height:138px; padding:27px 38px; }
+.page-head { gap:12px; }
+.page-head>div:first-child { min-width:0; flex:1; }
 .page-content { padding:25px 38px; }
 .pos-page .rail { width:216px; align-items:stretch; padding:18px 12px 12px; }
 .pos-page .rail nav { gap:3px; margin-top:24px; overflow-y:auto; scrollbar-width:thin; flex:1; }
@@ -159,6 +173,108 @@ body { color: var(--ink); font-size: 14px; }
   .page-content { padding:16px 12px; }
   .pos-page .pos-topbar { min-height:112px; margin:-14px -10px 14px; padding:18px 14px; }
 }
+
+/* Readable medium type scale shared by the terminal and every workspace page. */
+body { font-size:15px; }
+.eyebrow { font-size:12px; }
+.rail-link { font-size:13px; }
+.signout-button,.workspace-profile .rail-avatar span { font-size:13px; }
+.page-head h1,.pos-page .pos-topbar h1 { font-size:28px; }
+.page-head p,.pos-page .pos-topbar p { font-size:14px; }
+.user-chip { font-size:13px; }
+.user-chip span { font-size:12px; }
+.page-content .search-field { min-height:48px; }
+.page-content .search-field input { font-size:15px; }
+.page-content .search-field kbd { font-size:12px; }
+.page-content .refresh { min-height:42px; font-size:14px; }
+.metrics article { padding:16px; }
+.metrics article span { font-size:13px; }
+.metrics article b { font-size:20px; }
+.data-card h2 { font-size:16px; }
+.data-card header p { font-size:13px; }
+.data-card th { font-size:12px; }
+.data-card td { padding:13px; font-size:14px; }
+.table-actions .refresh { min-height:38px; }
+.edit-form h2 { font-size:22px; }
+.edit-form .form-label { font-size:14px; }
+.edit-form input { height:44px; font-size:14px; }
+.form-submit { min-height:46px; font-size:14px; }
+.pos-page .search-panel { min-height:52px; }
+.pos-page .search-field input { font-size:16px; }
+.scan-action,.phone-scanner-toggle { font-size:14px; }
+.scanner-card h2 { font-size:25px; }
+.scanner-card p,.scanner-status,.phone-scanner-panel>p,.phone-scanner-panel>span { font-size:14px; }
+.phone-scanner-panel>b { font-size:15px; }
+.scanner-card .quiet-button { font-size:14px; }
+.scan-hint,.quick-notes p,.customer-row small,.catalog-count { font-size:13px; }
+.quick-notes b,.search-prompt b { font-size:15px; }
+.search-prompt small,.cart-empty small,.rx-toggle label,.discount-row label { font-size:13px; }
+.cart-empty b { font-size:14px; }
+.rx-toggle>span { font-size:12px; }
+.discount-row select,.discount-row input,.rx-fields input { min-height:36px; font-size:13px; }
+.change-line,.discount-note { font-size:12px; }
+.alert,.notice { font-size:14px; }
+.empty,.empty-state,.results-loading { font-size:14px; }
+.catalog-intro h2 { font-size:21px; }
+.catalog-intro p { font-size:14px; }
+.catalog-status,.catalog-tools,.catalog-link { font-size:13px; }
+.category-pill { padding:8px 13px; font-size:13px; }
+.medicine-info h3 { font-size:14px; }
+.medicine-category,.medicine-info p,.medicine-stock { font-size:12px; }
+.medicine-card-bottom b { font-size:16px; }
+.medicine-card-bottom span,.add-medicine { font-size:12px; }
+.add-medicine { min-height:36px; }
+.sale-panel-head h2 { font-size:21px; }
+.customer-row b,.cart-head,.cart-table,.cart-table td,.payment-list .form-select,.payment-list .form-control { font-size:13px; }
+.customer-row small,.cart-table thead th,.payment-heading>span { font-size:12px; }
+.sale-totals>div:not(.discount-note),.sale-totals>div b { font-size:14px; }
+.sale-totals .total-row { font-size:16px !important; }
+.sale-totals .total-row b { font-size:22px; }
+.hold-button,.pay-button { font-size:14px; }
+.login-card h4 { font-size:28px; }
+.login-subtitle,.login-card .form-label { font-size:14px; }
+.login-card .form-control { height:48px; font-size:15px; }
+.login-card .btn-primary { height:48px; font-size:15px; }
+.login-footnote { font-size:12px; }
+.theme-toggle { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:0 13px; border:1px solid #e2e8ef; border-radius:9px; background:#fff; color:#34434b; font:600 13px 'DM Sans',sans-serif; cursor:pointer; transition:background .16s,border-color .16s,transform .16s; }
+.theme-toggle:hover { border-color:#d5a68e; background:#fffaf7; transform:translateY(-1px); }
+.theme-toggle:focus-visible { outline:3px solid #bb725466; outline-offset:2px; }
+.pos-page .top-actions .theme-toggle { min-height:36px; }
+.login-page .theme-toggle { position:fixed; top:18px; right:20px; z-index:3; }
+
+html[data-theme="dark"] body { background:#0e1723; color:#e6edf3; }
+html[data-theme="dark"] .main-area,html[data-theme="dark"] .pos-page,html[data-theme="dark"] .pos-page .pos-workspace { background:#0e1723; color:#e6edf3; }
+html[data-theme="dark"] .page-head,html[data-theme="dark"] .pos-page .pos-topbar { background:#152131; border-color:#2a394b; }
+html[data-theme="dark"] .page-head h1,html[data-theme="dark"] .pos-page .pos-topbar h1,html[data-theme="dark"] .data-card h2,html[data-theme="dark"] .sale-panel-head h2 { color:#edf3f7; }
+html[data-theme="dark"] .page-head p,html[data-theme="dark"] .pos-page .pos-topbar p,html[data-theme="dark"] .eyebrow { color:#a9b7c4; }
+html[data-theme="dark"] .user-chip,html[data-theme="dark"] .data-card,html[data-theme="dark"] .metrics article,html[data-theme="dark"] .search-field,html[data-theme="dark"] .refresh,html[data-theme="dark"] .theme-toggle,html[data-theme="dark"] .medicine-card,html[data-theme="dark"] .sale-panel,html[data-theme="dark"] .scanner-card,html[data-theme="dark"] .catalog-intro,html[data-theme="dark"] .edit-form,html[data-theme="dark"] .form-control,html[data-theme="dark"] .form-select { background:#182536; border-color:#304155; color:#e6edf3; }
+html[data-theme="dark"] .user-chip span,html[data-theme="dark"] .metrics article span,html[data-theme="dark"] .data-card header p,html[data-theme="dark"] td,html[data-theme="dark"] .medicine-info p,html[data-theme="dark"] .medicine-card-bottom span,html[data-theme="dark"] .scanner-card p,html[data-theme="dark"] .scanner-status,html[data-theme="dark"] .catalog-intro p { color:#a5b2bf; }
+html[data-theme="dark"] .search-field input,html[data-theme="dark"] .form-control,html[data-theme="dark"] .form-select,html[data-theme="dark"] .edit-form input { color:#edf3f7; }
+html[data-theme="dark"] .search-field input::placeholder,html[data-theme="dark"] input::placeholder { color:#8393a4; }
+html[data-theme="dark"] .data-card th { background:#1d2b3c; color:#aab8c5; }
+html[data-theme="dark"] td,html[data-theme="dark"] th,html[data-theme="dark"] .data-card>header,html[data-theme="dark"] .sale-panel-head,html[data-theme="dark"] .cart-table td { border-color:#2a394a; }
+html[data-theme="dark"] tr:hover td { background:#1b2a3a; }
+html[data-theme="dark"] .medicine-info h3,html[data-theme="dark"] .medicine-card-bottom b,html[data-theme="dark"] .sale-totals .total-row,html[data-theme="dark"] .sale-totals>div b { color:#edf3f7 !important; }
+html[data-theme="dark"] .result-row { background:#182536 !important; color:#e6edf3 !important; border-color:#304155 !important; }
+html[data-theme="dark"] .catalog-intro { background:linear-gradient(120deg,#202b36,#252b32 80%,#302a2a); }
+html[data-theme="dark"] .category-pill,html[data-theme="dark"] .hold-button,html[data-theme="dark"] .quiet-button { background:#182536; border-color:#304155; color:#d7e0e8; }
+html[data-theme="dark"] .edit-form h2,html[data-theme="dark"] .edit-form .form-label { color:#e6edf3; }
+html[data-theme="dark"] .metrics article b { color:#f3f6f9; }
+html[data-theme="dark"] .theme-toggle { color:#f5d8bf; }
+html[data-theme="dark"] .login-page { background:radial-gradient(ellipse at 50% 8%,#372b2d 0,transparent 42%),#0e1723; }
+html[data-theme="dark"] .login-card { background:#182536; border-color:#304155; }
+html[data-theme="dark"] .login-card h4,html[data-theme="dark"] .login-card .form-label { color:#edf3f7; }
+html[data-theme="dark"] .login-subtitle,html[data-theme="dark"] .login-footnote { color:#a5b2bf; }
+html[data-theme="dark"] .modal-content { background:#182536; color:#e6edf3; }
+html[data-theme="dark"] .modal-header,html[data-theme="dark"] .modal-footer { border-color:#304155; }
+@media(max-width:520px) { .theme-toggle { min-height:36px; padding-inline:10px; } .theme-toggle span { display:none; } .page-head .theme-toggle { display:inline-flex; } }
+@media(prefers-reduced-motion:reduce) {
+  .splash-draw { stroke-dashoffset:0; animation:none; }
+  .splash-line-art { animation:none; opacity:0; }
+  .splash-art .splash-raster { opacity:1; animation:none; }
+  .app-splash,.app-splash.leaving { transition:none; }
+}
+html[data-theme="dark"] .app-splash { background:#0c1421; }
 
 /* POS register layout follows the supplied reference screens. */
 .pos-page { background:#f4f6f8; overflow:hidden; }

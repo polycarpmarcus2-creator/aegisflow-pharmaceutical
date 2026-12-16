@@ -27,6 +27,9 @@
   <script src="js/splash.js" defer></script>
   <script type="module">
     import { api } from './js/api.js';
+    import { mountThemeToggle } from './js/theme-toggle.js';
+
+    mountThemeToggle(document.body);
 
     const error = document.getElementById('error');
 

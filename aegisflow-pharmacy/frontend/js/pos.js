@@ -1,5 +1,6 @@
 import { api, getApiBase, getUser, getToken, logout } from './api.js';
 import { attachProfilePicture } from './profile-picture.js';
+import { mountThemeToggle } from './theme-toggle.js';
 
 const user = getUser();
 if (!user) location.href = 'index.html';
@@ -19,6 +20,7 @@ $('avatarInitials').textContent = (user.full_name || user.name || 'AF').split(/\
 $('railName').textContent = user.full_name || user.username || 'Aegisflow';
 $('railInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 attachProfilePicture();
+mountThemeToggle($('.top-actions'));
 $('logoutBtn').onclick = logout;
 
 function show(text, type = 'danger') {
@@ -208,7 +210,8 @@ function connectPhoneScanner() {
   pairingSocket = new WebSocket(`${wsProtocol}//${apiOrigin.host}/ws?role=pc&token=${encodeURIComponent(getToken() || '')}`);
   setPairStatus('Connecting to scanner service…');
   pairingSocket.onmessage = async (event) => {
-    const message = JSON.parse(event.data);
+    let message;
+    try { message = JSON.parse(event.data); } catch { return; }
     if (message.type === 'session') {
       const phoneUrl = `${apiOrigin.origin}/scan?code=${encodeURIComponent(message.code)}`;
       $('#pairQr').innerHTML = '';
@@ -235,6 +238,8 @@ function connectPhoneScanner() {
   pairingSocket.onclose = (event) => {
     if (event.code === 4003) setPairStatus('Your login session expired. Sign in again, then reopen the scanner.');
     else if (event.code === 4002) setPairStatus('The backend does not recognize the phone scanner WebSocket route.');
+    else if (event.code === 4004) setPairStatus('This pairing code expired. Close the scanner and open it again to create a new code.');
+    else if (event.code === 1006) setPairStatus('Scanner connection dropped. Check the backend URL and WebSocket support, then reopen the scanner.');
   };
 }
 $('#phoneScannerToggle').onclick = () => {
@@ -246,6 +251,10 @@ $('#phoneScannerToggle').onclick = () => {
   }
 };
 async function startCameraScanner() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    $('#scannerStatus').textContent = 'Camera access needs a secure HTTPS page and a supported browser. Use a USB scanner or type a barcode and press Enter.';
+    return;
+  }
   if (!('BarcodeDetector' in window) && !window.ZXing?.BrowserMultiFormatReader) {
     $('#scannerStatus').textContent = 'Camera scanning is unavailable because this browser could not load a barcode reader. Use a USB scanner or type a barcode and press Enter.';
     return;
