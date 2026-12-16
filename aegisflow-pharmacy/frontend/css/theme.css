@@ -113,6 +113,53 @@ body { color: var(--ink); font-size: 14px; }
 }
 @media (max-width: 520px) { .scan-action { padding:8px; font-size:0; } .scan-action svg { width:20px; height:20px; margin:0; } .scan-action span { display:none; } .scanner-card { padding:20px; } }
 
+/* Keep the terminal and management pages on one shared workspace frame. */
+.rail { width:216px; align-items:stretch; padding:18px 12px 12px; background:#111c2c; border:0; color:#e7edf4; }
+.rail-brand { color:#f3f6f9; }
+.rail-brand>span:last-child b { color:#f3f6f9; }
+.rail-brand small { color:#99a8b7; }
+.rail .brand-mark { flex:none; width:37px; height:37px; border:1px solid #344355; border-radius:10px; background:#101b2a; box-shadow:none; }
+.rail nav { gap:3px; margin-top:24px; }
+.rail-link { min-height:36px; height:auto; justify-content:flex-start; gap:11px; padding:0 10px; border-radius:8px; color:#afbac8; font-size:11px; }
+.rail-link:hover { background:#202e40; color:#f8fbff; transform:none; }
+.rail-link.active { background:#3a2a2c; color:#f1b08c; font-weight:700; box-shadow:inset 3px 0 #c77755; }
+.rail-avatar { background:#31465a; color:#e1eee9; }
+.workspace-profile { border-color:#2b3747; }
+.signout-button { color:#b4c0cb; }
+.main-area { margin-left:216px; background:#f4f6f8; }
+.page-head { height:138px; padding:27px 38px; }
+.page-content { padding:25px 38px; }
+.pos-page .rail { width:216px; align-items:stretch; padding:18px 12px 12px; }
+.pos-page .rail nav { gap:3px; margin-top:24px; overflow-y:auto; scrollbar-width:thin; flex:1; }
+.pos-page .rail-link { min-height:36px; height:auto; justify-content:flex-start; gap:11px; padding:0 10px; border-radius:8px; color:#afbac8; font-size:11px; }
+.pos-page .rail-link:hover { background:#202e40; color:#f8fbff; }
+.pos-page .rail-link.active { background:#3a2a2c; color:#f1b08c; box-shadow:inset 3px 0 #c77755; }
+.pos-page .pos-workspace { padding:20px 25px 24px; background:#f4f6f8; }
+.pos-page .pos-topbar { min-height:138px; margin:-20px -25px 16px; padding:27px 38px; align-items:center; background:#fff; border-bottom:1px solid #e8eded; }
+.pos-page .pos-topbar h1 { font-size:25px; }
+.pos-page .pos-topbar p { font-size:12px; }
+.pos-page .product-results.medicine-grid { max-height:calc(100vh - 350px); }
+@media(max-width:1000px) {
+  .rail,.pos-page .rail { width:62px; align-items:center; padding:15px 7px; }
+  .rail-brand>span:last-child,.rail-link>span:last-child,.rail-avatar span { display:none; }
+  .rail-brand { padding:0; }
+  .rail nav,.pos-page .rail nav { width:100%; align-items:center; }
+  .rail-link,.pos-page .rail-link { width:40px; min-height:40px; height:40px; justify-content:center; padding:0; }
+  .rail-link .nav-icon { width:auto; }
+  .main-area { margin-left:62px; }
+  .pos-page .pos-workspace { width:calc(100% - 62px); margin-left:62px; }
+  .pos-page .pos-topbar { margin:-20px -18px 16px; padding:24px 24px; }
+}
+@media(max-width:800px) { .page-content { padding:20px 22px; } }
+@media(max-width:520px) {
+  .rail,.pos-page .rail { width:50px; padding-inline:5px; }
+  .main-area { margin-left:50px; }
+  .pos-page .pos-workspace { width:calc(100% - 50px); margin-left:50px; padding:14px 10px; }
+  .page-head { min-height:112px; height:auto; padding:18px 14px; }
+  .page-content { padding:16px 12px; }
+  .pos-page .pos-topbar { min-height:112px; margin:-14px -10px 14px; padding:18px 14px; }
+}
+
 /* POS register layout follows the supplied reference screens. */
 .pos-page { background:#f4f6f8; overflow:hidden; }
 .pos-page .rail { width:216px; align-items:stretch; padding:18px 12px 12px; background:#111c2c; border:0; color:#e7edf4; }

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict tgPV7X1ur1v16nRPufElgm3al3fHCOCoo5g8bNMB2ugg8pChXG7G554PfmD9uN6
+\restrict pBduKJljbjpNW9DFiUSE7I5SIcwCDVLtlf2FBwotXrP4wm9737JCj1pkjoeGoJW
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -24,7 +24,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: ai_consultations; Type: TABLE; Schema: public; Owner: postgres
+-- Name: ai_consultations; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.ai_consultations (
@@ -39,10 +39,8 @@ CREATE TABLE public.ai_consultations (
 );
 
 
-ALTER TABLE public.ai_consultations OWNER TO postgres;
-
 --
--- Name: ai_consultations_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: ai_consultations_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.ai_consultations_id_seq
@@ -54,17 +52,15 @@ CREATE SEQUENCE public.ai_consultations_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.ai_consultations_id_seq OWNER TO postgres;
-
 --
--- Name: ai_consultations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: ai_consultations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.ai_consultations_id_seq OWNED BY public.ai_consultations.id;
 
 
 --
--- Name: audit_logs; Type: TABLE; Schema: public; Owner: postgres
+-- Name: audit_logs; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.audit_logs (
@@ -79,10 +75,8 @@ CREATE TABLE public.audit_logs (
 );
 
 
-ALTER TABLE public.audit_logs OWNER TO postgres;
-
 --
--- Name: audit_logs_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: audit_logs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.audit_logs_id_seq
@@ -94,17 +88,15 @@ CREATE SEQUENCE public.audit_logs_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.audit_logs_id_seq OWNER TO postgres;
-
 --
--- Name: audit_logs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: audit_logs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.audit_logs_id_seq OWNED BY public.audit_logs.id;
 
 
 --
--- Name: batches; Type: TABLE; Schema: public; Owner: postgres
+-- Name: batches; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.batches (
@@ -127,10 +119,8 @@ CREATE TABLE public.batches (
 );
 
 
-ALTER TABLE public.batches OWNER TO postgres;
-
 --
--- Name: batches_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: batches_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.batches_id_seq
@@ -142,17 +132,15 @@ CREATE SEQUENCE public.batches_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.batches_id_seq OWNER TO postgres;
-
 --
--- Name: batches_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: batches_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.batches_id_seq OWNED BY public.batches.id;
 
 
 --
--- Name: categories; Type: TABLE; Schema: public; Owner: postgres
+-- Name: categories; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.categories (
@@ -161,10 +149,8 @@ CREATE TABLE public.categories (
 );
 
 
-ALTER TABLE public.categories OWNER TO postgres;
-
 --
--- Name: categories_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: categories_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.categories_id_seq
@@ -176,17 +162,15 @@ CREATE SEQUENCE public.categories_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.categories_id_seq OWNER TO postgres;
-
 --
--- Name: categories_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: categories_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.categories_id_seq OWNED BY public.categories.id;
 
 
 --
--- Name: controlled_drug_register; Type: TABLE; Schema: public; Owner: postgres
+-- Name: controlled_drug_register; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.controlled_drug_register (
@@ -205,10 +189,8 @@ CREATE TABLE public.controlled_drug_register (
 );
 
 
-ALTER TABLE public.controlled_drug_register OWNER TO postgres;
-
 --
--- Name: controlled_drug_register_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: controlled_drug_register_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.controlled_drug_register_id_seq
@@ -220,17 +202,15 @@ CREATE SEQUENCE public.controlled_drug_register_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.controlled_drug_register_id_seq OWNER TO postgres;
-
 --
--- Name: controlled_drug_register_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: controlled_drug_register_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.controlled_drug_register_id_seq OWNED BY public.controlled_drug_register.id;
 
 
 --
--- Name: customer_payments; Type: TABLE; Schema: public; Owner: postgres
+-- Name: customer_payments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.customer_payments (
@@ -246,10 +226,8 @@ CREATE TABLE public.customer_payments (
 );
 
 
-ALTER TABLE public.customer_payments OWNER TO postgres;
-
 --
--- Name: customer_payments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: customer_payments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.customer_payments_id_seq
@@ -261,17 +239,15 @@ CREATE SEQUENCE public.customer_payments_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.customer_payments_id_seq OWNER TO postgres;
-
 --
--- Name: customer_payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: customer_payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.customer_payments_id_seq OWNED BY public.customer_payments.id;
 
 
 --
--- Name: customers; Type: TABLE; Schema: public; Owner: postgres
+-- Name: customers; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.customers (
@@ -288,10 +264,8 @@ CREATE TABLE public.customers (
 );
 
 
-ALTER TABLE public.customers OWNER TO postgres;
-
 --
--- Name: customers_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: customers_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.customers_id_seq
@@ -303,17 +277,15 @@ CREATE SEQUENCE public.customers_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.customers_id_seq OWNER TO postgres;
-
 --
--- Name: customers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: customers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.customers_id_seq OWNED BY public.customers.id;
 
 
 --
--- Name: drug_catalog; Type: TABLE; Schema: public; Owner: postgres
+-- Name: drug_catalog; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.drug_catalog (
@@ -335,10 +307,8 @@ CREATE TABLE public.drug_catalog (
 );
 
 
-ALTER TABLE public.drug_catalog OWNER TO postgres;
-
 --
--- Name: drug_catalog_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: drug_catalog_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.drug_catalog_id_seq
@@ -350,17 +320,15 @@ CREATE SEQUENCE public.drug_catalog_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.drug_catalog_id_seq OWNER TO postgres;
-
 --
--- Name: drug_catalog_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: drug_catalog_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.drug_catalog_id_seq OWNED BY public.drug_catalog.id;
 
 
 --
--- Name: held_sales; Type: TABLE; Schema: public; Owner: postgres
+-- Name: held_sales; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.held_sales (
@@ -373,10 +341,8 @@ CREATE TABLE public.held_sales (
 );
 
 
-ALTER TABLE public.held_sales OWNER TO postgres;
-
 --
--- Name: held_sales_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: held_sales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.held_sales_id_seq
@@ -388,17 +354,15 @@ CREATE SEQUENCE public.held_sales_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.held_sales_id_seq OWNER TO postgres;
-
 --
--- Name: held_sales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: held_sales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.held_sales_id_seq OWNED BY public.held_sales.id;
 
 
 --
--- Name: payments; Type: TABLE; Schema: public; Owner: postgres
+-- Name: payments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.payments (
@@ -418,10 +382,8 @@ CREATE TABLE public.payments (
 );
 
 
-ALTER TABLE public.payments OWNER TO postgres;
-
 --
--- Name: payments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: payments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.payments_id_seq
@@ -433,17 +395,15 @@ CREATE SEQUENCE public.payments_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.payments_id_seq OWNER TO postgres;
-
 --
--- Name: payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.payments_id_seq OWNED BY public.payments.id;
 
 
 --
--- Name: prescriptions; Type: TABLE; Schema: public; Owner: postgres
+-- Name: prescriptions; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.prescriptions (
@@ -462,10 +422,8 @@ CREATE TABLE public.prescriptions (
 );
 
 
-ALTER TABLE public.prescriptions OWNER TO postgres;
-
 --
--- Name: prescriptions_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: prescriptions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.prescriptions_id_seq
@@ -477,17 +435,15 @@ CREATE SEQUENCE public.prescriptions_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.prescriptions_id_seq OWNER TO postgres;
-
 --
--- Name: prescriptions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: prescriptions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.prescriptions_id_seq OWNED BY public.prescriptions.id;
 
 
 --
--- Name: price_history; Type: TABLE; Schema: public; Owner: postgres
+-- Name: price_history; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.price_history (
@@ -500,10 +456,8 @@ CREATE TABLE public.price_history (
 );
 
 
-ALTER TABLE public.price_history OWNER TO postgres;
-
 --
--- Name: price_history_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: price_history_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.price_history_id_seq
@@ -515,17 +469,15 @@ CREATE SEQUENCE public.price_history_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.price_history_id_seq OWNER TO postgres;
-
 --
--- Name: price_history_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: price_history_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.price_history_id_seq OWNED BY public.price_history.id;
 
 
 --
--- Name: product_barcodes; Type: TABLE; Schema: public; Owner: postgres
+-- Name: product_barcodes; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.product_barcodes (
@@ -538,10 +490,8 @@ CREATE TABLE public.product_barcodes (
 );
 
 
-ALTER TABLE public.product_barcodes OWNER TO postgres;
-
 --
--- Name: product_barcodes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: product_barcodes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.product_barcodes_id_seq
@@ -553,17 +503,15 @@ CREATE SEQUENCE public.product_barcodes_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.product_barcodes_id_seq OWNER TO postgres;
-
 --
--- Name: product_barcodes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: product_barcodes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.product_barcodes_id_seq OWNED BY public.product_barcodes.id;
 
 
 --
--- Name: product_units; Type: TABLE; Schema: public; Owner: postgres
+-- Name: product_units; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.product_units (
@@ -578,10 +526,8 @@ CREATE TABLE public.product_units (
 );
 
 
-ALTER TABLE public.product_units OWNER TO postgres;
-
 --
--- Name: product_units_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: product_units_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.product_units_id_seq
@@ -593,17 +539,15 @@ CREATE SEQUENCE public.product_units_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.product_units_id_seq OWNER TO postgres;
-
 --
--- Name: product_units_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: product_units_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.product_units_id_seq OWNED BY public.product_units.id;
 
 
 --
--- Name: products; Type: TABLE; Schema: public; Owner: postgres
+-- Name: products; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.products (
@@ -630,10 +574,8 @@ CREATE TABLE public.products (
 );
 
 
-ALTER TABLE public.products OWNER TO postgres;
-
 --
--- Name: products_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: products_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.products_id_seq
@@ -645,17 +587,15 @@ CREATE SEQUENCE public.products_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.products_id_seq OWNER TO postgres;
-
 --
--- Name: products_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: products_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.products_id_seq OWNED BY public.products.id;
 
 
 --
--- Name: purchases; Type: TABLE; Schema: public; Owner: postgres
+-- Name: purchases; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.purchases (
@@ -671,10 +611,8 @@ CREATE TABLE public.purchases (
 );
 
 
-ALTER TABLE public.purchases OWNER TO postgres;
-
 --
--- Name: purchases_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: purchases_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.purchases_id_seq
@@ -686,17 +624,15 @@ CREATE SEQUENCE public.purchases_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.purchases_id_seq OWNER TO postgres;
-
 --
--- Name: purchases_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: purchases_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.purchases_id_seq OWNED BY public.purchases.id;
 
 
 --
--- Name: receipt_no_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: receipt_no_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.receipt_no_seq
@@ -707,10 +643,8 @@ CREATE SEQUENCE public.receipt_no_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.receipt_no_seq OWNER TO postgres;
-
 --
--- Name: sale_item_batches; Type: TABLE; Schema: public; Owner: postgres
+-- Name: sale_item_batches; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.sale_item_batches (
@@ -723,10 +657,8 @@ CREATE TABLE public.sale_item_batches (
 );
 
 
-ALTER TABLE public.sale_item_batches OWNER TO postgres;
-
 --
--- Name: sale_item_batches_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: sale_item_batches_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.sale_item_batches_id_seq
@@ -738,17 +670,15 @@ CREATE SEQUENCE public.sale_item_batches_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.sale_item_batches_id_seq OWNER TO postgres;
-
 --
--- Name: sale_item_batches_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: sale_item_batches_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.sale_item_batches_id_seq OWNED BY public.sale_item_batches.id;
 
 
 --
--- Name: sale_items; Type: TABLE; Schema: public; Owner: postgres
+-- Name: sale_items; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.sale_items (
@@ -768,10 +698,8 @@ CREATE TABLE public.sale_items (
 );
 
 
-ALTER TABLE public.sale_items OWNER TO postgres;
-
 --
--- Name: sale_items_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: sale_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.sale_items_id_seq
@@ -783,17 +711,15 @@ CREATE SEQUENCE public.sale_items_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.sale_items_id_seq OWNER TO postgres;
-
 --
--- Name: sale_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: sale_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.sale_items_id_seq OWNED BY public.sale_items.id;
 
 
 --
--- Name: sale_return_items; Type: TABLE; Schema: public; Owner: postgres
+-- Name: sale_return_items; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.sale_return_items (
@@ -807,10 +733,8 @@ CREATE TABLE public.sale_return_items (
 );
 
 
-ALTER TABLE public.sale_return_items OWNER TO postgres;
-
 --
--- Name: sale_return_items_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: sale_return_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.sale_return_items_id_seq
@@ -822,17 +746,15 @@ CREATE SEQUENCE public.sale_return_items_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.sale_return_items_id_seq OWNER TO postgres;
-
 --
--- Name: sale_return_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: sale_return_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.sale_return_items_id_seq OWNED BY public.sale_return_items.id;
 
 
 --
--- Name: sale_returns; Type: TABLE; Schema: public; Owner: postgres
+-- Name: sale_returns; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.sale_returns (
@@ -847,10 +769,8 @@ CREATE TABLE public.sale_returns (
 );
 
 
-ALTER TABLE public.sale_returns OWNER TO postgres;
-
 --
--- Name: sale_returns_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: sale_returns_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.sale_returns_id_seq
@@ -862,17 +782,15 @@ CREATE SEQUENCE public.sale_returns_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.sale_returns_id_seq OWNER TO postgres;
-
 --
--- Name: sale_returns_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: sale_returns_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.sale_returns_id_seq OWNED BY public.sale_returns.id;
 
 
 --
--- Name: sales; Type: TABLE; Schema: public; Owner: postgres
+-- Name: sales; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.sales (
@@ -899,10 +817,8 @@ CREATE TABLE public.sales (
 );
 
 
-ALTER TABLE public.sales OWNER TO postgres;
-
 --
--- Name: sales_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: sales_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.sales_id_seq
@@ -914,17 +830,15 @@ CREATE SEQUENCE public.sales_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.sales_id_seq OWNER TO postgres;
-
 --
--- Name: sales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: sales_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.sales_id_seq OWNED BY public.sales.id;
 
 
 --
--- Name: settings; Type: TABLE; Schema: public; Owner: postgres
+-- Name: settings; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.settings (
@@ -945,10 +859,8 @@ CREATE TABLE public.settings (
 );
 
 
-ALTER TABLE public.settings OWNER TO postgres;
-
 --
--- Name: shifts; Type: TABLE; Schema: public; Owner: postgres
+-- Name: shifts; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.shifts (
@@ -965,10 +877,8 @@ CREATE TABLE public.shifts (
 );
 
 
-ALTER TABLE public.shifts OWNER TO postgres;
-
 --
--- Name: shifts_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: shifts_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.shifts_id_seq
@@ -980,17 +890,15 @@ CREATE SEQUENCE public.shifts_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.shifts_id_seq OWNER TO postgres;
-
 --
--- Name: shifts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: shifts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.shifts_id_seq OWNED BY public.shifts.id;
 
 
 --
--- Name: stock_adjustments; Type: TABLE; Schema: public; Owner: postgres
+-- Name: stock_adjustments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.stock_adjustments (
@@ -1006,10 +914,8 @@ CREATE TABLE public.stock_adjustments (
 );
 
 
-ALTER TABLE public.stock_adjustments OWNER TO postgres;
-
 --
--- Name: stock_adjustments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: stock_adjustments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.stock_adjustments_id_seq
@@ -1021,17 +927,15 @@ CREATE SEQUENCE public.stock_adjustments_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.stock_adjustments_id_seq OWNER TO postgres;
-
 --
--- Name: stock_adjustments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: stock_adjustments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.stock_adjustments_id_seq OWNED BY public.stock_adjustments.id;
 
 
 --
--- Name: stock_take_items; Type: TABLE; Schema: public; Owner: postgres
+-- Name: stock_take_items; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.stock_take_items (
@@ -1043,10 +947,8 @@ CREATE TABLE public.stock_take_items (
 );
 
 
-ALTER TABLE public.stock_take_items OWNER TO postgres;
-
 --
--- Name: stock_take_items_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: stock_take_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.stock_take_items_id_seq
@@ -1058,17 +960,15 @@ CREATE SEQUENCE public.stock_take_items_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.stock_take_items_id_seq OWNER TO postgres;
-
 --
--- Name: stock_take_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: stock_take_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.stock_take_items_id_seq OWNED BY public.stock_take_items.id;
 
 
 --
--- Name: stock_takes; Type: TABLE; Schema: public; Owner: postgres
+-- Name: stock_takes; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.stock_takes (
@@ -1084,10 +984,8 @@ CREATE TABLE public.stock_takes (
 );
 
 
-ALTER TABLE public.stock_takes OWNER TO postgres;
-
 --
--- Name: stock_takes_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: stock_takes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.stock_takes_id_seq
@@ -1099,17 +997,15 @@ CREATE SEQUENCE public.stock_takes_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.stock_takes_id_seq OWNER TO postgres;
-
 --
--- Name: stock_takes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: stock_takes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.stock_takes_id_seq OWNED BY public.stock_takes.id;
 
 
 --
--- Name: supplier_payments; Type: TABLE; Schema: public; Owner: postgres
+-- Name: supplier_payments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.supplier_payments (
@@ -1125,10 +1021,8 @@ CREATE TABLE public.supplier_payments (
 );
 
 
-ALTER TABLE public.supplier_payments OWNER TO postgres;
-
 --
--- Name: supplier_payments_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: supplier_payments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.supplier_payments_id_seq
@@ -1140,17 +1034,15 @@ CREATE SEQUENCE public.supplier_payments_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.supplier_payments_id_seq OWNER TO postgres;
-
 --
--- Name: supplier_payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: supplier_payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.supplier_payments_id_seq OWNED BY public.supplier_payments.id;
 
 
 --
--- Name: suppliers; Type: TABLE; Schema: public; Owner: postgres
+-- Name: suppliers; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.suppliers (
@@ -1164,10 +1056,8 @@ CREATE TABLE public.suppliers (
 );
 
 
-ALTER TABLE public.suppliers OWNER TO postgres;
-
 --
--- Name: suppliers_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: suppliers_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.suppliers_id_seq
@@ -1179,17 +1069,15 @@ CREATE SEQUENCE public.suppliers_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.suppliers_id_seq OWNER TO postgres;
-
 --
--- Name: suppliers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: suppliers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.suppliers_id_seq OWNED BY public.suppliers.id;
 
 
 --
--- Name: users; Type: TABLE; Schema: public; Owner: postgres
+-- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.users (
@@ -1206,10 +1094,8 @@ CREATE TABLE public.users (
 );
 
 
-ALTER TABLE public.users OWNER TO postgres;
-
 --
--- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.users_id_seq
@@ -1221,213 +1107,211 @@ CREATE SEQUENCE public.users_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.users_id_seq OWNER TO postgres;
-
 --
--- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 
 
 --
--- Name: ai_consultations id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: ai_consultations id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.ai_consultations ALTER COLUMN id SET DEFAULT nextval('public.ai_consultations_id_seq'::regclass);
 
 
 --
--- Name: audit_logs id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: audit_logs id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.audit_logs ALTER COLUMN id SET DEFAULT nextval('public.audit_logs_id_seq'::regclass);
 
 
 --
--- Name: batches id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: batches id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.batches ALTER COLUMN id SET DEFAULT nextval('public.batches_id_seq'::regclass);
 
 
 --
--- Name: categories id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: categories id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.categories ALTER COLUMN id SET DEFAULT nextval('public.categories_id_seq'::regclass);
 
 
 --
--- Name: controlled_drug_register id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: controlled_drug_register id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.controlled_drug_register ALTER COLUMN id SET DEFAULT nextval('public.controlled_drug_register_id_seq'::regclass);
 
 
 --
--- Name: customer_payments id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: customer_payments id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customer_payments ALTER COLUMN id SET DEFAULT nextval('public.customer_payments_id_seq'::regclass);
 
 
 --
--- Name: customers id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: customers id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customers ALTER COLUMN id SET DEFAULT nextval('public.customers_id_seq'::regclass);
 
 
 --
--- Name: drug_catalog id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: drug_catalog id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.drug_catalog ALTER COLUMN id SET DEFAULT nextval('public.drug_catalog_id_seq'::regclass);
 
 
 --
--- Name: held_sales id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: held_sales id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.held_sales ALTER COLUMN id SET DEFAULT nextval('public.held_sales_id_seq'::regclass);
 
 
 --
--- Name: payments id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: payments id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.payments ALTER COLUMN id SET DEFAULT nextval('public.payments_id_seq'::regclass);
 
 
 --
--- Name: prescriptions id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: prescriptions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.prescriptions ALTER COLUMN id SET DEFAULT nextval('public.prescriptions_id_seq'::regclass);
 
 
 --
--- Name: price_history id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: price_history id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.price_history ALTER COLUMN id SET DEFAULT nextval('public.price_history_id_seq'::regclass);
 
 
 --
--- Name: product_barcodes id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: product_barcodes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_barcodes ALTER COLUMN id SET DEFAULT nextval('public.product_barcodes_id_seq'::regclass);
 
 
 --
--- Name: product_units id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: product_units id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_units ALTER COLUMN id SET DEFAULT nextval('public.product_units_id_seq'::regclass);
 
 
 --
--- Name: products id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: products id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.products ALTER COLUMN id SET DEFAULT nextval('public.products_id_seq'::regclass);
 
 
 --
--- Name: purchases id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: purchases id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.purchases ALTER COLUMN id SET DEFAULT nextval('public.purchases_id_seq'::regclass);
 
 
 --
--- Name: sale_item_batches id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: sale_item_batches id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_item_batches ALTER COLUMN id SET DEFAULT nextval('public.sale_item_batches_id_seq'::regclass);
 
 
 --
--- Name: sale_items id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: sale_items id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_items ALTER COLUMN id SET DEFAULT nextval('public.sale_items_id_seq'::regclass);
 
 
 --
--- Name: sale_return_items id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: sale_return_items id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_return_items ALTER COLUMN id SET DEFAULT nextval('public.sale_return_items_id_seq'::regclass);
 
 
 --
--- Name: sale_returns id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: sale_returns id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_returns ALTER COLUMN id SET DEFAULT nextval('public.sale_returns_id_seq'::regclass);
 
 
 --
--- Name: sales id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: sales id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales ALTER COLUMN id SET DEFAULT nextval('public.sales_id_seq'::regclass);
 
 
 --
--- Name: shifts id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: shifts id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.shifts ALTER COLUMN id SET DEFAULT nextval('public.shifts_id_seq'::regclass);
 
 
 --
--- Name: stock_adjustments id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: stock_adjustments id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_adjustments ALTER COLUMN id SET DEFAULT nextval('public.stock_adjustments_id_seq'::regclass);
 
 
 --
--- Name: stock_take_items id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: stock_take_items id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_take_items ALTER COLUMN id SET DEFAULT nextval('public.stock_take_items_id_seq'::regclass);
 
 
 --
--- Name: stock_takes id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: stock_takes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_takes ALTER COLUMN id SET DEFAULT nextval('public.stock_takes_id_seq'::regclass);
 
 
 --
--- Name: supplier_payments id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: supplier_payments id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.supplier_payments ALTER COLUMN id SET DEFAULT nextval('public.supplier_payments_id_seq'::regclass);
 
 
 --
--- Name: suppliers id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: suppliers id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.suppliers ALTER COLUMN id SET DEFAULT nextval('public.suppliers_id_seq'::regclass);
 
 
 --
--- Name: users id; Type: DEFAULT; Schema: public; Owner: postgres
+-- Name: users id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
 
 
 --
--- Data for Name: ai_consultations; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: ai_consultations; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.ai_consultations (id, user_id, customer_id, patient_age, symptoms, ai_response, suggested_product_ids, created_at) FROM stdin;
@@ -1435,7 +1319,7 @@ COPY public.ai_consultations (id, user_id, customer_id, patient_age, symptoms, a
 
 
 --
--- Data for Name: audit_logs; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: audit_logs; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.audit_logs (id, user_id, action, entity_type, entity_id, details, ip_address, created_at) FROM stdin;
@@ -1443,7 +1327,7 @@ COPY public.audit_logs (id, user_id, action, entity_type, entity_id, details, ip
 
 
 --
--- Data for Name: batches; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: batches; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.batches (id, product_id, purchase_id, batch_number, expiry_date, quantity_received, quantity_remaining, cost_per_base_unit, is_recalled, received_at, recall_reason, recalled_at, recalled_by) FROM stdin;
@@ -1451,7 +1335,7 @@ COPY public.batches (id, product_id, purchase_id, batch_number, expiry_date, qua
 
 
 --
--- Data for Name: categories; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: categories; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.categories (id, name) FROM stdin;
@@ -1471,7 +1355,7 @@ COPY public.categories (id, name) FROM stdin;
 
 
 --
--- Data for Name: controlled_drug_register; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: controlled_drug_register; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.controlled_drug_register (id, product_id, batch_id, entry_type, quantity, balance_after, sale_item_id, prescription_id, user_id, notes, created_at) FROM stdin;
@@ -1479,7 +1363,7 @@ COPY public.controlled_drug_register (id, product_id, batch_id, entry_type, quan
 
 
 --
--- Data for Name: customer_payments; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: customer_payments; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.customer_payments (id, customer_id, amount, method, reference, user_id, created_at) FROM stdin;
@@ -1487,7 +1371,7 @@ COPY public.customer_payments (id, customer_id, amount, method, reference, user_
 
 
 --
--- Data for Name: customers; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: customers; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.customers (id, full_name, phone, email, date_of_birth, allergies, credit_limit, notes, is_active, created_at) FROM stdin;
@@ -1495,7 +1379,7 @@ COPY public.customers (id, full_name, phone, email, date_of_birth, allergies, cr
 
 
 --
--- Data for Name: drug_catalog; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: drug_catalog; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.drug_catalog (id, barcode, brand_name, generic_name, active_ingredients, dosage_form, strength, manufacturer, description, usage_info, warnings, source, raw_data, created_at) FROM stdin;
@@ -1503,7 +1387,7 @@ COPY public.drug_catalog (id, barcode, brand_name, generic_name, active_ingredie
 
 
 --
--- Data for Name: held_sales; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: held_sales; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.held_sales (id, user_id, customer_id, label, items, created_at) FROM stdin;
@@ -1511,7 +1395,7 @@ COPY public.held_sales (id, user_id, customer_id, label, items, created_at) FROM
 
 
 --
--- Data for Name: payments; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: payments; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.payments (id, sale_id, method, amount, reference, phone, insurer, status, checkout_request_id, created_at) FROM stdin;
@@ -1519,7 +1403,7 @@ COPY public.payments (id, sale_id, method, amount, reference, phone, insurer, st
 
 
 --
--- Data for Name: prescriptions; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: prescriptions; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.prescriptions (id, customer_id, patient_name, patient_age, patient_phone, prescriber_name, prescriber_reg_no, facility, prescription_date, notes, dispensed_by, created_at) FROM stdin;
@@ -1527,7 +1411,7 @@ COPY public.prescriptions (id, customer_id, patient_name, patient_age, patient_p
 
 
 --
--- Data for Name: price_history; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: price_history; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.price_history (id, product_unit_id, old_price, new_price, changed_by, changed_at) FROM stdin;
@@ -1535,7 +1419,7 @@ COPY public.price_history (id, product_unit_id, old_price, new_price, changed_by
 
 
 --
--- Data for Name: product_barcodes; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: product_barcodes; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.product_barcodes (id, product_id, unit_id, barcode, barcode_type) FROM stdin;
@@ -1543,7 +1427,7 @@ COPY public.product_barcodes (id, product_id, unit_id, barcode, barcode_type) FR
 
 
 --
--- Data for Name: product_units; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: product_units; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.product_units (id, product_id, unit_name, base_qty, selling_price, is_default) FROM stdin;
@@ -1554,7 +1438,7 @@ COPY public.product_units (id, product_id, unit_name, base_qty, selling_price, i
 
 
 --
--- Data for Name: products; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: products; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.products (id, name, generic_name, active_ingredients, category_id, catalog_id, dosage_form, strength, manufacturer, description, usage_info, warnings, base_unit, requires_prescription, is_controlled, reorder_level, is_active, created_at, updated_at) FROM stdin;
@@ -1563,7 +1447,7 @@ COPY public.products (id, name, generic_name, active_ingredients, category_id, c
 
 
 --
--- Data for Name: purchases; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: purchases; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.purchases (id, supplier_id, invoice_no, purchase_date, total_cost, amount_paid, notes, received_by, created_at) FROM stdin;
@@ -1571,7 +1455,7 @@ COPY public.purchases (id, supplier_id, invoice_no, purchase_date, total_cost, a
 
 
 --
--- Data for Name: sale_item_batches; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: sale_item_batches; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.sale_item_batches (id, sale_item_id, batch_id, base_quantity, cost_per_base_unit) FROM stdin;
@@ -1579,7 +1463,7 @@ COPY public.sale_item_batches (id, sale_item_id, batch_id, base_quantity, cost_p
 
 
 --
--- Data for Name: sale_items; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: sale_items; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.sale_items (id, sale_id, product_id, product_name, unit_name, quantity, base_quantity, unit_price, discount, line_total, cost_total) FROM stdin;
@@ -1587,7 +1471,7 @@ COPY public.sale_items (id, sale_id, product_id, product_name, unit_name, quanti
 
 
 --
--- Data for Name: sale_return_items; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: sale_return_items; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.sale_return_items (id, return_id, sale_item_id, base_quantity, refund_amount, restock) FROM stdin;
@@ -1595,7 +1479,7 @@ COPY public.sale_return_items (id, return_id, sale_item_id, base_quantity, refun
 
 
 --
--- Data for Name: sale_returns; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: sale_returns; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.sale_returns (id, sale_id, user_id, reason, refund_amount, refund_method, created_at) FROM stdin;
@@ -1603,7 +1487,7 @@ COPY public.sale_returns (id, sale_id, user_id, reason, refund_amount, refund_me
 
 
 --
--- Data for Name: sales; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: sales; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.sales (id, receipt_no, customer_id, user_id, shift_id, prescription_id, status, subtotal, discount, tax, total, etims_status, etims_invoice_no, voided_by, void_reason, voided_at, created_at, completed_at) FROM stdin;
@@ -1611,7 +1495,7 @@ COPY public.sales (id, receipt_no, customer_id, user_id, shift_id, prescription_
 
 
 --
--- Data for Name: settings; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: settings; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.settings (id, pharmacy_name, address, phone, kra_pin, ppb_licence_no, etims_enabled, vat_rate, receipt_footer, expiry_alert_days, updated_at, max_cashier_discount_percent) FROM stdin;
@@ -1620,7 +1504,7 @@ COPY public.settings (id, pharmacy_name, address, phone, kra_pin, ppb_licence_no
 
 
 --
--- Data for Name: shifts; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: shifts; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.shifts (id, user_id, opened_at, closed_at, opening_cash, expected_cash, counted_cash, notes, status) FROM stdin;
@@ -1628,7 +1512,7 @@ COPY public.shifts (id, user_id, opened_at, closed_at, opening_cash, expected_ca
 
 
 --
--- Data for Name: stock_adjustments; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: stock_adjustments; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.stock_adjustments (id, batch_id, quantity_change, reason, notes, user_id, created_at) FROM stdin;
@@ -1636,7 +1520,7 @@ COPY public.stock_adjustments (id, batch_id, quantity_change, reason, notes, use
 
 
 --
--- Data for Name: stock_take_items; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: stock_take_items; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.stock_take_items (id, stock_take_id, batch_id, expected_qty, counted_qty) FROM stdin;
@@ -1644,7 +1528,7 @@ COPY public.stock_take_items (id, stock_take_id, batch_id, expected_qty, counted
 
 
 --
--- Data for Name: stock_takes; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: stock_takes; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.stock_takes (id, started_by, status, notes, started_at, completed_at, category_id, completed_by) FROM stdin;
@@ -1652,7 +1536,7 @@ COPY public.stock_takes (id, started_by, status, notes, started_at, completed_at
 
 
 --
--- Data for Name: supplier_payments; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: supplier_payments; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.supplier_payments (id, purchase_id, amount, method, reference, user_id, created_at) FROM stdin;
@@ -1660,7 +1544,7 @@ COPY public.supplier_payments (id, purchase_id, amount, method, reference, user_
 
 
 --
--- Data for Name: suppliers; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: suppliers; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.suppliers (id, name, phone, email, address, is_active, created_at) FROM stdin;
@@ -1668,7 +1552,7 @@ COPY public.suppliers (id, name, phone, email, address, is_active, created_at) F
 
 
 --
--- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.users (id, full_name, username, password_hash, roles, ppb_reg_no, is_active, created_at, updated_at) FROM stdin;
@@ -1677,210 +1561,210 @@ COPY public.users (id, full_name, username, password_hash, roles, ppb_reg_no, is
 
 
 --
--- Name: ai_consultations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: ai_consultations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.ai_consultations_id_seq', 1, false);
 
 
 --
--- Name: audit_logs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: audit_logs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.audit_logs_id_seq', 1, false);
 
 
 --
--- Name: batches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: batches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.batches_id_seq', 1, false);
 
 
 --
--- Name: categories_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: categories_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.categories_id_seq', 12, true);
 
 
 --
--- Name: controlled_drug_register_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: controlled_drug_register_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.controlled_drug_register_id_seq', 1, false);
 
 
 --
--- Name: customer_payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: customer_payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.customer_payments_id_seq', 1, false);
 
 
 --
--- Name: customers_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: customers_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.customers_id_seq', 1, false);
 
 
 --
--- Name: drug_catalog_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: drug_catalog_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.drug_catalog_id_seq', 1, false);
 
 
 --
--- Name: held_sales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: held_sales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.held_sales_id_seq', 1, false);
 
 
 --
--- Name: payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.payments_id_seq', 1, false);
 
 
 --
--- Name: prescriptions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: prescriptions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.prescriptions_id_seq', 1, false);
 
 
 --
--- Name: price_history_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: price_history_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.price_history_id_seq', 1, false);
 
 
 --
--- Name: product_barcodes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: product_barcodes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.product_barcodes_id_seq', 1, false);
 
 
 --
--- Name: product_units_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: product_units_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.product_units_id_seq', 3, true);
 
 
 --
--- Name: products_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: products_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.products_id_seq', 1, true);
 
 
 --
--- Name: purchases_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: purchases_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.purchases_id_seq', 1, false);
 
 
 --
--- Name: receipt_no_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: receipt_no_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.receipt_no_seq', 1, false);
 
 
 --
--- Name: sale_item_batches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: sale_item_batches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.sale_item_batches_id_seq', 1, false);
 
 
 --
--- Name: sale_items_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: sale_items_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.sale_items_id_seq', 1, false);
 
 
 --
--- Name: sale_return_items_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: sale_return_items_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.sale_return_items_id_seq', 1, false);
 
 
 --
--- Name: sale_returns_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: sale_returns_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.sale_returns_id_seq', 1, false);
 
 
 --
--- Name: sales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: sales_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.sales_id_seq', 1, false);
 
 
 --
--- Name: shifts_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: shifts_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.shifts_id_seq', 1, false);
 
 
 --
--- Name: stock_adjustments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: stock_adjustments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.stock_adjustments_id_seq', 1, false);
 
 
 --
--- Name: stock_take_items_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: stock_take_items_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.stock_take_items_id_seq', 1, false);
 
 
 --
--- Name: stock_takes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: stock_takes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.stock_takes_id_seq', 1, false);
 
 
 --
--- Name: supplier_payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: supplier_payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.supplier_payments_id_seq', 1, false);
 
 
 --
--- Name: suppliers_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: suppliers_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.suppliers_id_seq', 1, false);
 
 
 --
--- Name: users_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: users_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.users_id_seq', 1, true);
 
 
 --
--- Name: ai_consultations ai_consultations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: ai_consultations ai_consultations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.ai_consultations
@@ -1888,7 +1772,7 @@ ALTER TABLE ONLY public.ai_consultations
 
 
 --
--- Name: audit_logs audit_logs_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: audit_logs audit_logs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.audit_logs
@@ -1896,7 +1780,7 @@ ALTER TABLE ONLY public.audit_logs
 
 
 --
--- Name: batches batches_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: batches batches_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.batches
@@ -1904,7 +1788,7 @@ ALTER TABLE ONLY public.batches
 
 
 --
--- Name: categories categories_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: categories categories_name_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.categories
@@ -1912,7 +1796,7 @@ ALTER TABLE ONLY public.categories
 
 
 --
--- Name: categories categories_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: categories categories_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.categories
@@ -1920,7 +1804,7 @@ ALTER TABLE ONLY public.categories
 
 
 --
--- Name: controlled_drug_register controlled_drug_register_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: controlled_drug_register controlled_drug_register_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.controlled_drug_register
@@ -1928,7 +1812,7 @@ ALTER TABLE ONLY public.controlled_drug_register
 
 
 --
--- Name: customer_payments customer_payments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: customer_payments customer_payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customer_payments
@@ -1936,7 +1820,7 @@ ALTER TABLE ONLY public.customer_payments
 
 
 --
--- Name: customers customers_phone_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: customers customers_phone_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customers
@@ -1944,7 +1828,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customers
@@ -1952,7 +1836,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- Name: drug_catalog drug_catalog_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: drug_catalog drug_catalog_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.drug_catalog
@@ -1960,7 +1844,7 @@ ALTER TABLE ONLY public.drug_catalog
 
 
 --
--- Name: held_sales held_sales_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: held_sales held_sales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.held_sales
@@ -1968,7 +1852,7 @@ ALTER TABLE ONLY public.held_sales
 
 
 --
--- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.payments
@@ -1976,7 +1860,7 @@ ALTER TABLE ONLY public.payments
 
 
 --
--- Name: prescriptions prescriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: prescriptions prescriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.prescriptions
@@ -1984,7 +1868,7 @@ ALTER TABLE ONLY public.prescriptions
 
 
 --
--- Name: price_history price_history_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: price_history price_history_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.price_history
@@ -1992,7 +1876,7 @@ ALTER TABLE ONLY public.price_history
 
 
 --
--- Name: product_barcodes product_barcodes_barcode_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: product_barcodes product_barcodes_barcode_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_barcodes
@@ -2000,7 +1884,7 @@ ALTER TABLE ONLY public.product_barcodes
 
 
 --
--- Name: product_barcodes product_barcodes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: product_barcodes product_barcodes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_barcodes
@@ -2008,7 +1892,7 @@ ALTER TABLE ONLY public.product_barcodes
 
 
 --
--- Name: product_units product_units_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: product_units product_units_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_units
@@ -2016,7 +1900,7 @@ ALTER TABLE ONLY public.product_units
 
 
 --
--- Name: product_units product_units_product_id_unit_name_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: product_units product_units_product_id_unit_name_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_units
@@ -2024,7 +1908,7 @@ ALTER TABLE ONLY public.product_units
 
 
 --
--- Name: products products_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: products products_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.products
@@ -2032,7 +1916,7 @@ ALTER TABLE ONLY public.products
 
 
 --
--- Name: purchases purchases_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: purchases purchases_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.purchases
@@ -2040,7 +1924,7 @@ ALTER TABLE ONLY public.purchases
 
 
 --
--- Name: sale_item_batches sale_item_batches_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_item_batches sale_item_batches_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_item_batches
@@ -2048,7 +1932,7 @@ ALTER TABLE ONLY public.sale_item_batches
 
 
 --
--- Name: sale_items sale_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_items sale_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_items
@@ -2056,7 +1940,7 @@ ALTER TABLE ONLY public.sale_items
 
 
 --
--- Name: sale_return_items sale_return_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_return_items sale_return_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_return_items
@@ -2064,7 +1948,7 @@ ALTER TABLE ONLY public.sale_return_items
 
 
 --
--- Name: sale_returns sale_returns_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_returns sale_returns_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_returns
@@ -2072,7 +1956,7 @@ ALTER TABLE ONLY public.sale_returns
 
 
 --
--- Name: sales sales_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sales sales_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales
@@ -2080,7 +1964,7 @@ ALTER TABLE ONLY public.sales
 
 
 --
--- Name: sales sales_receipt_no_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sales sales_receipt_no_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales
@@ -2088,7 +1972,7 @@ ALTER TABLE ONLY public.sales
 
 
 --
--- Name: settings settings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: settings settings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.settings
@@ -2096,7 +1980,7 @@ ALTER TABLE ONLY public.settings
 
 
 --
--- Name: shifts shifts_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: shifts shifts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.shifts
@@ -2104,7 +1988,7 @@ ALTER TABLE ONLY public.shifts
 
 
 --
--- Name: stock_adjustments stock_adjustments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_adjustments stock_adjustments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_adjustments
@@ -2112,7 +1996,7 @@ ALTER TABLE ONLY public.stock_adjustments
 
 
 --
--- Name: stock_take_items stock_take_items_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_take_items stock_take_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_take_items
@@ -2120,7 +2004,7 @@ ALTER TABLE ONLY public.stock_take_items
 
 
 --
--- Name: stock_take_items stock_take_items_stock_take_id_batch_id_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_take_items stock_take_items_stock_take_id_batch_id_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_take_items
@@ -2128,7 +2012,7 @@ ALTER TABLE ONLY public.stock_take_items
 
 
 --
--- Name: stock_takes stock_takes_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_takes stock_takes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_takes
@@ -2136,7 +2020,7 @@ ALTER TABLE ONLY public.stock_takes
 
 
 --
--- Name: supplier_payments supplier_payments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: supplier_payments supplier_payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.supplier_payments
@@ -2144,7 +2028,7 @@ ALTER TABLE ONLY public.supplier_payments
 
 
 --
--- Name: suppliers suppliers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: suppliers suppliers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.suppliers
@@ -2152,7 +2036,7 @@ ALTER TABLE ONLY public.suppliers
 
 
 --
--- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.users
@@ -2160,7 +2044,7 @@ ALTER TABLE ONLY public.users
 
 
 --
--- Name: users users_username_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: users users_username_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.users
@@ -2168,112 +2052,112 @@ ALTER TABLE ONLY public.users
 
 
 --
--- Name: idx_audit_created; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_audit_created; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_audit_created ON public.audit_logs USING btree (created_at);
 
 
 --
--- Name: idx_audit_user; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_audit_user; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_audit_user ON public.audit_logs USING btree (user_id);
 
 
 --
--- Name: idx_batches_expiry; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_batches_expiry; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_batches_expiry ON public.batches USING btree (expiry_date);
 
 
 --
--- Name: idx_batches_fefo; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_batches_fefo; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_batches_fefo ON public.batches USING btree (product_id, expiry_date) WHERE (quantity_remaining > 0);
 
 
 --
--- Name: idx_drug_catalog_barcode; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_drug_catalog_barcode; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE UNIQUE INDEX idx_drug_catalog_barcode ON public.drug_catalog USING btree (barcode) WHERE (barcode IS NOT NULL);
 
 
 --
--- Name: idx_drug_catalog_brand; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_drug_catalog_brand; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_drug_catalog_brand ON public.drug_catalog USING btree (lower((brand_name)::text));
 
 
 --
--- Name: idx_drug_catalog_generic; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_drug_catalog_generic; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_drug_catalog_generic ON public.drug_catalog USING btree (lower((generic_name)::text));
 
 
 --
--- Name: idx_products_generic; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_products_generic; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_products_generic ON public.products USING btree (lower((generic_name)::text));
 
 
 --
--- Name: idx_products_name; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_products_name; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_products_name ON public.products USING btree (lower((name)::text));
 
 
 --
--- Name: idx_sale_item_batches_batch; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_sale_item_batches_batch; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_sale_item_batches_batch ON public.sale_item_batches USING btree (batch_id);
 
 
 --
--- Name: idx_sale_items_product; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_sale_items_product; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_sale_items_product ON public.sale_items USING btree (product_id);
 
 
 --
--- Name: idx_sale_items_sale; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_sale_items_sale; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_sale_items_sale ON public.sale_items USING btree (sale_id);
 
 
 --
--- Name: idx_sales_completed_at; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_sales_completed_at; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_sales_completed_at ON public.sales USING btree (completed_at);
 
 
 --
--- Name: idx_sales_user; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_sales_user; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_sales_user ON public.sales USING btree (user_id);
 
 
 --
--- Name: idx_supplier_payments_purchase; Type: INDEX; Schema: public; Owner: postgres
+-- Name: idx_supplier_payments_purchase; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_supplier_payments_purchase ON public.supplier_payments USING btree (purchase_id);
 
 
 --
--- Name: ai_consultations ai_consultations_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: ai_consultations ai_consultations_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.ai_consultations
@@ -2281,7 +2165,7 @@ ALTER TABLE ONLY public.ai_consultations
 
 
 --
--- Name: ai_consultations ai_consultations_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: ai_consultations ai_consultations_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.ai_consultations
@@ -2289,7 +2173,7 @@ ALTER TABLE ONLY public.ai_consultations
 
 
 --
--- Name: audit_logs audit_logs_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: audit_logs audit_logs_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.audit_logs
@@ -2297,7 +2181,7 @@ ALTER TABLE ONLY public.audit_logs
 
 
 --
--- Name: batches batches_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: batches batches_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.batches
@@ -2305,7 +2189,7 @@ ALTER TABLE ONLY public.batches
 
 
 --
--- Name: batches batches_purchase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: batches batches_purchase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.batches
@@ -2313,7 +2197,7 @@ ALTER TABLE ONLY public.batches
 
 
 --
--- Name: batches batches_recalled_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: batches batches_recalled_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.batches
@@ -2321,7 +2205,7 @@ ALTER TABLE ONLY public.batches
 
 
 --
--- Name: controlled_drug_register controlled_drug_register_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: controlled_drug_register controlled_drug_register_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.controlled_drug_register
@@ -2329,7 +2213,7 @@ ALTER TABLE ONLY public.controlled_drug_register
 
 
 --
--- Name: controlled_drug_register controlled_drug_register_prescription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: controlled_drug_register controlled_drug_register_prescription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.controlled_drug_register
@@ -2337,7 +2221,7 @@ ALTER TABLE ONLY public.controlled_drug_register
 
 
 --
--- Name: controlled_drug_register controlled_drug_register_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: controlled_drug_register controlled_drug_register_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.controlled_drug_register
@@ -2345,7 +2229,7 @@ ALTER TABLE ONLY public.controlled_drug_register
 
 
 --
--- Name: controlled_drug_register controlled_drug_register_sale_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: controlled_drug_register controlled_drug_register_sale_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.controlled_drug_register
@@ -2353,7 +2237,7 @@ ALTER TABLE ONLY public.controlled_drug_register
 
 
 --
--- Name: controlled_drug_register controlled_drug_register_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: controlled_drug_register controlled_drug_register_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.controlled_drug_register
@@ -2361,7 +2245,7 @@ ALTER TABLE ONLY public.controlled_drug_register
 
 
 --
--- Name: customer_payments customer_payments_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: customer_payments customer_payments_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customer_payments
@@ -2369,7 +2253,7 @@ ALTER TABLE ONLY public.customer_payments
 
 
 --
--- Name: customer_payments customer_payments_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: customer_payments customer_payments_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.customer_payments
@@ -2377,7 +2261,7 @@ ALTER TABLE ONLY public.customer_payments
 
 
 --
--- Name: held_sales held_sales_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: held_sales held_sales_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.held_sales
@@ -2385,7 +2269,7 @@ ALTER TABLE ONLY public.held_sales
 
 
 --
--- Name: held_sales held_sales_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: held_sales held_sales_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.held_sales
@@ -2393,7 +2277,7 @@ ALTER TABLE ONLY public.held_sales
 
 
 --
--- Name: payments payments_sale_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: payments payments_sale_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.payments
@@ -2401,7 +2285,7 @@ ALTER TABLE ONLY public.payments
 
 
 --
--- Name: prescriptions prescriptions_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: prescriptions prescriptions_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.prescriptions
@@ -2409,7 +2293,7 @@ ALTER TABLE ONLY public.prescriptions
 
 
 --
--- Name: prescriptions prescriptions_dispensed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: prescriptions prescriptions_dispensed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.prescriptions
@@ -2417,7 +2301,7 @@ ALTER TABLE ONLY public.prescriptions
 
 
 --
--- Name: price_history price_history_changed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: price_history price_history_changed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.price_history
@@ -2425,7 +2309,7 @@ ALTER TABLE ONLY public.price_history
 
 
 --
--- Name: price_history price_history_product_unit_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: price_history price_history_product_unit_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.price_history
@@ -2433,7 +2317,7 @@ ALTER TABLE ONLY public.price_history
 
 
 --
--- Name: product_barcodes product_barcodes_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: product_barcodes product_barcodes_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_barcodes
@@ -2441,7 +2325,7 @@ ALTER TABLE ONLY public.product_barcodes
 
 
 --
--- Name: product_barcodes product_barcodes_unit_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: product_barcodes product_barcodes_unit_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_barcodes
@@ -2449,7 +2333,7 @@ ALTER TABLE ONLY public.product_barcodes
 
 
 --
--- Name: product_units product_units_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: product_units product_units_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.product_units
@@ -2457,7 +2341,7 @@ ALTER TABLE ONLY public.product_units
 
 
 --
--- Name: products products_catalog_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: products products_catalog_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.products
@@ -2465,7 +2349,7 @@ ALTER TABLE ONLY public.products
 
 
 --
--- Name: products products_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: products products_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.products
@@ -2473,7 +2357,7 @@ ALTER TABLE ONLY public.products
 
 
 --
--- Name: purchases purchases_received_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: purchases purchases_received_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.purchases
@@ -2481,7 +2365,7 @@ ALTER TABLE ONLY public.purchases
 
 
 --
--- Name: purchases purchases_supplier_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: purchases purchases_supplier_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.purchases
@@ -2489,7 +2373,7 @@ ALTER TABLE ONLY public.purchases
 
 
 --
--- Name: sale_item_batches sale_item_batches_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_item_batches sale_item_batches_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_item_batches
@@ -2497,7 +2381,7 @@ ALTER TABLE ONLY public.sale_item_batches
 
 
 --
--- Name: sale_item_batches sale_item_batches_sale_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_item_batches sale_item_batches_sale_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_item_batches
@@ -2505,7 +2389,7 @@ ALTER TABLE ONLY public.sale_item_batches
 
 
 --
--- Name: sale_items sale_items_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_items sale_items_product_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_items
@@ -2513,7 +2397,7 @@ ALTER TABLE ONLY public.sale_items
 
 
 --
--- Name: sale_items sale_items_sale_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_items sale_items_sale_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_items
@@ -2521,7 +2405,7 @@ ALTER TABLE ONLY public.sale_items
 
 
 --
--- Name: sale_return_items sale_return_items_return_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_return_items sale_return_items_return_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_return_items
@@ -2529,7 +2413,7 @@ ALTER TABLE ONLY public.sale_return_items
 
 
 --
--- Name: sale_return_items sale_return_items_sale_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_return_items sale_return_items_sale_item_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_return_items
@@ -2537,7 +2421,7 @@ ALTER TABLE ONLY public.sale_return_items
 
 
 --
--- Name: sale_returns sale_returns_sale_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_returns sale_returns_sale_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_returns
@@ -2545,7 +2429,7 @@ ALTER TABLE ONLY public.sale_returns
 
 
 --
--- Name: sale_returns sale_returns_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sale_returns sale_returns_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sale_returns
@@ -2553,7 +2437,7 @@ ALTER TABLE ONLY public.sale_returns
 
 
 --
--- Name: sales sales_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sales sales_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales
@@ -2561,7 +2445,7 @@ ALTER TABLE ONLY public.sales
 
 
 --
--- Name: sales sales_prescription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sales sales_prescription_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales
@@ -2569,7 +2453,7 @@ ALTER TABLE ONLY public.sales
 
 
 --
--- Name: sales sales_shift_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sales sales_shift_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales
@@ -2577,7 +2461,7 @@ ALTER TABLE ONLY public.sales
 
 
 --
--- Name: sales sales_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sales sales_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales
@@ -2585,7 +2469,7 @@ ALTER TABLE ONLY public.sales
 
 
 --
--- Name: sales sales_voided_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: sales sales_voided_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.sales
@@ -2593,7 +2477,7 @@ ALTER TABLE ONLY public.sales
 
 
 --
--- Name: shifts shifts_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: shifts shifts_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.shifts
@@ -2601,7 +2485,7 @@ ALTER TABLE ONLY public.shifts
 
 
 --
--- Name: stock_adjustments stock_adjustments_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_adjustments stock_adjustments_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_adjustments
@@ -2609,7 +2493,7 @@ ALTER TABLE ONLY public.stock_adjustments
 
 
 --
--- Name: stock_adjustments stock_adjustments_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_adjustments stock_adjustments_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_adjustments
@@ -2617,7 +2501,7 @@ ALTER TABLE ONLY public.stock_adjustments
 
 
 --
--- Name: stock_take_items stock_take_items_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_take_items stock_take_items_batch_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_take_items
@@ -2625,7 +2509,7 @@ ALTER TABLE ONLY public.stock_take_items
 
 
 --
--- Name: stock_take_items stock_take_items_stock_take_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_take_items stock_take_items_stock_take_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_take_items
@@ -2633,7 +2517,7 @@ ALTER TABLE ONLY public.stock_take_items
 
 
 --
--- Name: stock_takes stock_takes_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_takes stock_takes_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_takes
@@ -2641,7 +2525,7 @@ ALTER TABLE ONLY public.stock_takes
 
 
 --
--- Name: stock_takes stock_takes_completed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_takes stock_takes_completed_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_takes
@@ -2649,7 +2533,7 @@ ALTER TABLE ONLY public.stock_takes
 
 
 --
--- Name: stock_takes stock_takes_started_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: stock_takes stock_takes_started_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.stock_takes
@@ -2657,7 +2541,7 @@ ALTER TABLE ONLY public.stock_takes
 
 
 --
--- Name: supplier_payments supplier_payments_purchase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: supplier_payments supplier_payments_purchase_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.supplier_payments
@@ -2665,7 +2549,7 @@ ALTER TABLE ONLY public.supplier_payments
 
 
 --
--- Name: supplier_payments supplier_payments_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: supplier_payments supplier_payments_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.supplier_payments
@@ -2676,5 +2560,5 @@ ALTER TABLE ONLY public.supplier_payments
 -- PostgreSQL database dump complete
 --
 
-\unrestrict tgPV7X1ur1v16nRPufElgm3al3fHCOCoo5g8bNMB2ugg8pChXG7G554PfmD9uN6
+\unrestrict pBduKJljbjpNW9DFiUSE7I5SIcwCDVLtlf2FBwotXrP4wm9737JCj1pkjoeGoJW
 
