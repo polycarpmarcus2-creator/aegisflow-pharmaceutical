@@ -135,8 +135,8 @@ async function loadCatalog(search = '') {
   }
 }
 
-$('#categoryFilters').addEventListener('click', (event) => {
-  const button = event.target.closest('[data-category]');
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('#categoryFilters [data-category]');
   if (!button) return;
   activeCategory = button.dataset.category;
   renderCategoryFilters();
