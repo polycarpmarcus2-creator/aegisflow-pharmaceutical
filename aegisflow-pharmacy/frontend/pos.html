@@ -76,9 +76,9 @@
           /><kbd>/</kbd>
         </div>
         <div class="scanner-live" id="scannerLiveStatus" data-state="ready" role="status" aria-live="polite"><span class="scanner-live-dot"></span><span id="scannerLiveText">Scanner input ready</span></div>
-        <button class="scan-action" id="openScanner" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 12h10M12 7v10"/></svg><span>Scan with camera</span></button>
+        <button class="scan-action phone-scan-action" id="openScanner" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5.5h4M11 18.5h2M4 8v8m16-8v8"/></svg><span>Use phone to scan</span></button>
       </section>
-      <section class="scanner-overlay" id="scannerOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="scannerTitle"><div class="scanner-card"><button id="closeScanner" type="button" class="scanner-close" aria-label="Close scanner">×</button><div class="eyebrow">AEGISFLOW SCANNER</div><h2 id="scannerTitle">Scan a barcode</h2><p>Point your camera at a medicine barcode to add it to the sale.</p><div class="camera-frame"><video id="scannerVideo" playsinline muted></video><span class="scan-guide"></span></div><div class="scanner-status" id="scannerStatus">Starting camera…</div><button id="retryScanner" class="quiet-button" type="button">Start camera</button><div class="phone-scanner"><button id="phoneScannerToggle" type="button" class="phone-scanner-toggle">Use a phone as scanner</button><div id="phoneScannerPanel" class="phone-scanner-panel" hidden><b>Pair a phone scanner</b><p>Open your phone camera and scan this QR code. Keep this screen open while scanning products.</p><div id="pairQr"></div><span id="pairStatus">Connecting to scanner service…</span></div></div></div></section>
+      <section class="scanner-overlay phone-pairing-mode" id="scannerOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="scannerTitle"><div class="scanner-card"><button id="closeScanner" type="button" class="scanner-close" aria-label="Close scanner">×</button><div class="eyebrow">AEGISFLOW SCANNER</div><h2 id="scannerTitle">Pair your phone scanner</h2><p>Scan this code with your phone camera, then allow camera access to scan medicine barcodes.</p><div class="camera-frame"><video id="scannerVideo" playsinline muted></video><span class="scan-guide"></span></div><div class="scanner-status" id="scannerStatus">Starting camera…</div><button id="retryScanner" class="quiet-button" type="button">Start camera</button><div class="phone-scanner"><div id="phoneScannerPanel" class="phone-scanner-panel"><b>Connect a phone to this sale</b><p>Keep this screen open while you scan. Each barcode will be added to the current transaction.</p><div id="pairQr"></div><span id="pairStatus">Creating a secure pairing code…</span></div><button id="useDeviceCamera" type="button" class="quiet-button">Use this device’s camera instead</button></div></div></section>
       <section class="content-layout">
         <div class="catalog-column">
           <div class="catalog-intro">
@@ -294,8 +294,8 @@
         </div>
       </div>
     </div>
-    <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js'"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/splash.js" defer></script>
     <script type="module" src="js/pos.js"></script>

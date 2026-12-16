@@ -322,14 +322,6 @@ async function connectPhoneScanner() {
     setScannerLive('Phone scanner setup failed', 'error');
   }
 }
-$('#phoneScannerToggle').onclick = () => {
-  const panel = $('#phoneScannerPanel');
-  panel.hidden = !panel.hidden;
-  if (!panel.hidden && !pairingRequested) {
-    pairingRequested = true;
-    connectPhoneScanner();
-  }
-};
 async function startCameraScanner() {
   setScannerLive('Starting camera scanner…', 'pending');
   if (!navigator.mediaDevices?.getUserMedia) {
@@ -390,7 +382,29 @@ async function startCameraScanner() {
     setScannerLive(error.name === 'NotAllowedError' ? 'Camera permission blocked' : 'Camera could not start', 'error');
   }
 }
-$('#openScanner').onclick = () => { $('#scannerOverlay').hidden = false; startCameraScanner(); };
+$('#openScanner').onclick = () => {
+  $('#scannerOverlay').hidden = false;
+  $('#scannerOverlay').classList.add('phone-pairing-mode');
+  $('#phoneScannerPanel').hidden = false;
+  if (!pairingRequested) {
+    pairingRequested = true;
+    connectPhoneScanner();
+  }
+};
+$('#useDeviceCamera').onclick = async () => {
+  if (pairingPollTimer) window.clearInterval(pairingPollTimer);
+  pairingPollTimer = null;
+  const code = pairingSessionCode;
+  pairingSessionCode = null;
+  pairingPollBusy = false;
+  if (code) api(`/scanners/sessions/${encodeURIComponent(code)}`, { method: 'DELETE' }).catch(() => {});
+  pairingRequested = false;
+  $('#phoneScannerPanel').hidden = true;
+  $('#scannerOverlay').classList.remove('phone-pairing-mode');
+  $('#scannerTitle').textContent = 'Scan a barcode';
+  $('#scannerOverlay').querySelector('.scanner-card > p').textContent = 'Point your camera at a medicine barcode to add it to the sale.';
+  startCameraScanner();
+};
 $('#retryScanner').onclick = startCameraScanner;
 $('#closeScanner').onclick = async () => {
   await stopCameraScanner();
@@ -404,6 +418,9 @@ $('#closeScanner').onclick = async () => {
   $('#pairQr').dataset.phoneUrl = '';
   $('#phoneScannerPanel').hidden = true;
   pairingRequested = false;
+  $('#scannerOverlay').classList.add('phone-pairing-mode');
+  $('#scannerTitle').textContent = 'Pair your phone scanner';
+  $('#scannerOverlay').querySelector('.scanner-card > p').textContent = 'Scan this code with your phone camera, then allow camera access to scan medicine barcodes.';
   $('#scannerOverlay').hidden = true;
   setScannerLive('Scanner input ready', 'ready');
 };

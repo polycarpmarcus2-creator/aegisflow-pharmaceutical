@@ -75,7 +75,7 @@
 
   <div id="status" class="status-wait">Starting...</div>
 
-  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'"></script>
   <script>
     const statusEl = document.getElementById('status');
     const videoEl = document.getElementById('video');
@@ -157,6 +157,6 @@
         navigator.sendBeacon(sessionUrl('disconnect'), new Blob([], { type: 'text/plain' }));
       });
     }
-  </script>t>
+</script>
 </body>
 </html>

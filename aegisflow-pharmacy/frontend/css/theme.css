@@ -43,6 +43,14 @@ body { color: var(--ink); font-size: 14px; }
 .scanner-overlay[hidden] { display:none !important; }
 .scanner-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:18px; background:#18201fd1; backdrop-filter:blur(4px); }
 .scanner-card { position:relative; width:min(460px,100%); padding:25px; border:1px solid #e9e2dd; border-radius:17px; background:#fff; box-shadow:0 24px 80px #10181855; }
+.scanner-overlay.phone-pairing-mode .camera-frame,.scanner-overlay.phone-pairing-mode #scannerStatus,.scanner-overlay.phone-pairing-mode #retryScanner { display:none; }
+.scanner-overlay.phone-pairing-mode .scanner-card { width:min(420px,100%); text-align:center; }
+.phone-scan-action { border-color:#bfddd7; background:#eef8f5; color:#087e72; }
+.phone-scan-action:hover { border-color:#83beb2; background:#e2f3ee; }
+.phone-scanner-panel #pairQr { display:grid; place-items:center; min-height:190px; margin:10px auto; }
+.phone-scanner-panel #pairQr img,.phone-scanner-panel #pairQr canvas { max-width:100%; border:8px solid #fff; border-radius:8px; }
+.phone-scanner-panel #pairQr a { color:#087e72; overflow-wrap:anywhere; }
+.phone-scanner .quiet-button { width:100%; margin-top:10px; }
 .scanner-close { position:absolute; top:13px; right:15px; border:0; background:transparent; color:#776a64; font-size:25px; cursor:pointer; }
 .scanner-card h2 { margin:7px 0 4px; color:#342b28; font-size:23px; }
 .scanner-card p,.scanner-status { color:#786e69; font-size:13px; }
