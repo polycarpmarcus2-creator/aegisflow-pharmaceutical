@@ -15,6 +15,8 @@ let heldId = null;
 $('who').textContent = `${user.full_name || user.name || ''} (${user.role})`;
 $('greetingName').textContent = user.full_name?.split(' ')[0] || user.name?.split(' ')[0] || 'team';
 $('avatarInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+$('railName').textContent = user.full_name || user.username || 'Aegisflow';
+$('railInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 $('logoutBtn').onclick = logout;
 
 function show(text, type = 'danger') {
@@ -77,42 +79,77 @@ $('closeShiftGo').onclick = async () => {
 
 let timer;
 let searchSequence = 0;
+let catalogItems = [];
+let activeCategory = 'All medicines';
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+function renderCategoryFilters() {
+  const categories = ['All medicines', ...new Set(catalogItems.map((item) => item.category_name).filter(Boolean))];
+  if (activeCategory !== 'All medicines' && !categories.includes(activeCategory)) activeCategory = 'All medicines';
+  $('#categoryFilters').innerHTML = categories.map((category) => `<button type="button" class="category-pill ${activeCategory === category ? 'active' : ''}" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join('');
+}
+
+function renderCatalog(items = catalogItems) {
+  const query = $('#search').value.trim().toLowerCase();
+  const visible = items.filter((item) => (activeCategory === 'All medicines' || item.category_name === activeCategory) && (!query || `${item.name} ${item.generic_name || ''} ${item.category_name || ''}`.toLowerCase().includes(query)));
+  $('#catalogCount').textContent = `· ${visible.length} available`;
+  $('#catalogHint').textContent = query ? `Search results for “${$('#search').value.trim()}”` : 'Click a medicine card to add it to the current sale';
+  $('#results').classList.add('medicine-grid');
+  if (!visible.length) {
+    $('#results').innerHTML = `<div class="empty-state"><b>${query ? 'No matching medicines' : 'No medicines in this category'}</b>Try another category or check the product catalogue.</div>`;
+    return;
+  }
+  $('#results').innerHTML = visible.map((item, index) => {
+    const units = item.units || [];
+    const unit = units.find((entry) => entry.is_default || entry.isDefault) || units[0];
+    const qty = Number(item.sellable_qty || 0);
+    const lowAt = Number(item.reorder_level || 0);
+    const status = qty <= 0 ? 'out' : lowAt > 0 && qty <= lowAt ? 'low' : 'good';
+    const colors = ['mint', 'peach', 'lilac', 'sky'];
+    return `<article class="medicine-card" style="--card-delay:${Math.min(index * 18, 180)}ms"><div class="medicine-card-top"><span class="medicine-art ${colors[index % colors.length]}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14h24l4 8v30H16V22l4-8Z"/><path d="M20 14h24l4 8H16l4-8Z"/><path d="M23 31h18M23 36h13"/><path d="M32 26v11m-5.5-5.5h11"/></svg></span>${item.requires_prescription ? '<span class="rx-badge">Rx</span>' : ''}</div><div class="medicine-info"><div class="medicine-category">${escapeHtml(item.category_name || 'General')}</div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.generic_name || item.dosage_form || 'Pharmacy medicine')}${item.strength ? ` · ${escapeHtml(item.strength)}` : ''}</p></div><div class="medicine-stock ${status}"><span></span>${status === 'out' ? 'Out of stock' : status === 'low' ? `${qty} units · Low stock` : `${qty} units · In stock`}</div><div class="medicine-card-bottom"><b>KES ${money(unit?.selling_price || 0)}</b><span>per ${escapeHtml(unit?.unit_name || item.base_unit || 'unit')}</span></div><button class="add-medicine" type="button" data-add-product="${item.id}" ${status === 'out' ? 'disabled' : ''}>＋ &nbsp;Add to sale</button></article>`;
+  }).join('');
+}
+
+async function loadCatalog(search = '') {
+  const requestId = ++searchSequence;
+  $('#results').classList.add('medicine-grid');
+  $('#results').innerHTML = '<div class="results-loading">Loading medicines and current stock…</div>';
+  try {
+    const query = search ? `?search=${encodeURIComponent(search)}&limit=80` : '?limit=120';
+    const stockQuery = search ? `?search=${encodeURIComponent(search)}&limit=80` : '?limit=120';
+    const [productData, stockData] = await Promise.all([api(`/products${query}`), api(`/inventory/stock${stockQuery}`)]);
+    if (requestId !== searchSequence || $('#search').value.trim() !== search) return;
+    const products = productData.products || [];
+    const stock = new Map((stockData.stock || []).map((row) => [Number(row.id), row]));
+    catalogItems = products.map((product) => ({ ...product, ...(stock.get(Number(product.id)) || {}) }));
+    renderCategoryFilters();
+    renderCatalog();
+  } catch (error) {
+    if (requestId !== searchSequence) return;
+    $('#catalogHint').textContent = 'Could not load current inventory';
+    $('#results').innerHTML = `<div class="empty-state"><b>Inventory could not load</b>${escapeHtml(error.message)}<br><button class="quiet-button" type="button" id="retryCatalog">Try again</button></div>`;
+  }
+}
+
+$('#categoryFilters').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-category]');
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  renderCategoryFilters();
+  renderCatalog();
+});
+$('#results').addEventListener('click', (event) => {
+  if (event.target.closest('#retryCatalog')) return loadCatalog($('#search').value.trim());
+  const button = event.target.closest('[data-add-product]');
+  if (button) addProduct(Number(button.dataset.addProduct));
+});
+
 $('search').oninput = () => {
   clearTimeout(timer);
-  timer = setTimeout(async () => {
+  timer = setTimeout(() => {
     const text = $('search').value.trim();
-    const requestId = ++searchSequence;
-    if (!text) { $('results').innerHTML = '<div class="search-prompt"><span>⌕</span><b>Your inventory is ready</b><small>Type a medicine name or scan its barcode to add an item.</small></div>'; return; }
-    if (text.length < 2) return;
-    $('results').innerHTML = '<div class="results-loading">Searching your inventory…</div>';
-    try {
-      const [productData, stockData] = await Promise.all([
-        api(`/products?search=${encodeURIComponent(text)}&limit=8`),
-        api(`/inventory/stock?search=${encodeURIComponent(text)}&limit=8`),
-      ]);
-      if (requestId !== searchSequence || $('search').value.trim() !== text) return;
-      const list = productData.products || productData.items || productData;
-      const stockRows = stockData.stock || [];
-      const stockById = new Map(stockRows.map((item) => [Number(item.id), item]));
-      $('results').innerHTML = '';
-      list.slice(0, 8).forEach((p) => {
-        const stockItem = stockById.get(Number(p.id)) || {};
-        const row = document.createElement('button');
-        row.className = 'list-group-item list-group-item-action result-row';
-        const units = p.units || p.product_units || [];
-        const unit = units.find((item) => item.is_default || item.isDefault) || units[0];
-        const stock = Number(stockItem.sellable_qty ?? p.stock ?? 0);
-        row.innerHTML = `<strong>${p.name || 'Medicine'}</strong><small>${p.generic_name || p.genericName || p.category_name || p.category || 'Pharmacy medicine'}${p.requires_prescription || p.prescription_required ? ' · Rx' : ''}</small><span class="result-meta"><span class="result-price">KES ${money(unit?.selling_price ?? unit?.sellingPrice)}</span><span class="result-stock ${stock <= 0 ? 'out' : stock <= (stockItem.reorder_level || 8) ? 'low' : ''}">${stock <= 0 ? 'Out of stock' : stock <= (stockItem.reorder_level || 8) ? `Low · ${stock} left` : `${stock} in stock`}</span></span>`;
-        row.onclick = () => addProduct(p.id);
-        $('results').appendChild(row);
-      });
-      if (!list.length) $('results').innerHTML = '<div class="empty-state"><b>No matching medicines</b>Try another name or scan the package barcode.</div>';
-    } catch (e) {
-      if (requestId !== searchSequence) return;
-      $('results').innerHTML = `<div class="empty-state"><b>Search could not load</b>${e.message}</div>`;
-      show(e.message);
-    }
-  }, 180);
+    loadCatalog(text);
+  }, 220);
 };
 
 async function addScannedBarcode(barcode) {
@@ -189,6 +226,13 @@ async function startCameraScanner() {
 $('#openScanner').onclick = () => { $('#scannerOverlay').hidden = false; startCameraScanner(); };
 $('#retryScanner').onclick = startCameraScanner;
 $('#closeScanner').onclick = async () => { await stopCameraScanner(); $('#scannerOverlay').hidden = true; };
+document.addEventListener('keydown', (event) => {
+  if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+    event.preventDefault();
+    $('#search').focus();
+  }
+  if (event.key === 'Escape' && !$('#scannerOverlay').hidden) $('#closeScanner').click();
+});
 
 async function loadProduct(id) {
   const data = await api(`/products/${id}`);
@@ -389,3 +433,4 @@ async function showReceipt(saleId, change) {
 
 render();
 checkShift().catch((e) => show(e.message));
+loadCatalog();

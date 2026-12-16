@@ -22,13 +22,15 @@
     <aside class="rail">
     <a class="brand-mark" href="pages/dashboard.html" aria-label="Aegisflow overview"><img src="pages/aegisflow-brand.jpeg" alt="Aegisflow" /></a>
       <nav>
-        <a class="rail-link active" href="pos.html" title="Point of sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a
-        ><a class="rail-link" href="pages/inventory.html" title="Inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></a
-        ><a class="rail-link" href="pages/sales.html" title="Sales history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></a
-        ><a class="rail-link" href="pages/reports.html" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx="1"/><rect x="13" y="7" width="3" height="9" rx="1"/><rect x="19" y="4" width="2" height="12" rx="1"/></svg></a
-        ><a class="rail-link" href="pages/settings.html" title="Pharmacy settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h5v2l2 1 2-1 2 4-2 1z"/></svg></a>
+        <a class="rail-link active" href="pos.html" title="Point of sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>POS Register</span></a>
+        <a class="rail-link" href="pages/inventory.html" title="Inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Inventory &amp; batches</span></a>
+        <a class="rail-link" href="pages/prescriptions.html" title="Prescriptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Z"/><path d="M13 3v7h7M8 14h8M8 17h5"/></svg><span>Prescriptions (Rx)</span></a>
+        <a class="rail-link" href="pages/sales.html" title="Sales history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg><span>Sales &amp; records</span></a>
+        <a class="rail-link" href="pages/customers.html" title="Customers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/></svg><span>Customers</span></a>
+        <a class="rail-link" href="pages/reports.html" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx="1"/><rect x="13" y="7" width="3" height="9" rx="1"/><rect x="19" y="4" width="2" height="12" rx="1"/></svg><span>Reports &amp; analytics</span></a>
+        <a class="rail-link" href="pages/settings.html" title="Pharmacy settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h5v2l2 1 2-1 2 4-2 1z"/></svg><span>Settings &amp; terminal</span></a>
       </nav>
-      <span class="rail-avatar">AF</span>
+      <div class="rail-profile"><span class="rail-avatar" id="railInitials">AF</span><div><b id="railName">Aegisflow</b><small>Shift active</small></div><a href="pages/settings.html" title="Settings">⚙</a></div>
     </aside>
     <main class="pos-workspace">
       <header class="pos-topbar">
@@ -69,12 +71,14 @@
         <div class="catalog-column">
           <div class="catalog-intro">
             <div>
-              <div class="eyebrow">COUNTER INVENTORY</div>
-              <h2>Find a medicine</h2>
-              <p>Search by name, generic name, or barcode</p>
+              <div class="eyebrow">COUNTER INVENTORY <span id="catalogCount"></span></div>
+              <h2>All medicines</h2>
+              <p>Choose an item to add it to this sale</p>
             </div>
-            <span class="catalog-decoration">✳</span>
+            <div class="catalog-status"><span class="live-indicator"></span> Stock updated live</div>
           </div>
+          <div id="categoryFilters" class="category-filters" aria-label="Filter medicines by category"></div>
+          <div class="catalog-tools"><span id="catalogHint">Loading current stock…</span><a class="catalog-link" href="pages/products.html">Manage catalogue ↗</a></div>
           <div id="results" class="product-results" aria-live="polite">
             <div class="search-prompt">
               <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><b>Your inventory is ready</b
