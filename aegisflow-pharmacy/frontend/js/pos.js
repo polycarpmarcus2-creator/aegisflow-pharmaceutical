@@ -102,6 +102,9 @@ let catalogItems = [];
 let activeCategory = 'All medicines';
 let scannerBurst = 0;
 let lastScannerKeyAt = 0;
+let globalScannerBuffer = '';
+let globalScannerLastKeyAt = 0;
+let globalScannerKeyCount = 0;
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 function renderCategoryFilters() {
@@ -215,6 +218,42 @@ $('search').addEventListener('keydown', (event) => {
       setScannerLive('Barcode received · looking it up', 'active');
       addScannedBarcode(code);
     }
+  }
+});
+
+// Keyboard wedge scanners send a fast stream of key events. Capture it even
+// when the cashier has clicked a non-input control, while leaving normal
+// typing in form fields untouched.
+document.addEventListener('keydown', (event) => {
+  if (event.target === $('search') || ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName) || event.target?.isContentEditable) {
+    globalScannerBuffer = '';
+    globalScannerKeyCount = 0;
+    return;
+  }
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  const now = performance.now();
+  if (now - globalScannerLastKeyAt > 120) {
+    globalScannerBuffer = '';
+    globalScannerKeyCount = 0;
+  }
+  globalScannerLastKeyAt = now;
+
+  if (event.key === 'Enter') {
+    const code = globalScannerBuffer.trim();
+    const isScannerBurst = globalScannerKeyCount >= 4 && code.length >= 4;
+    globalScannerBuffer = '';
+    globalScannerKeyCount = 0;
+    if (isScannerBurst) {
+      event.preventDefault();
+      setScannerLive('Barcode received · looking it up', 'active');
+      addScannedBarcode(code);
+    }
+    return;
+  }
+  if (event.key.length === 1) {
+    globalScannerBuffer += event.key;
+    globalScannerKeyCount += 1;
+    if (globalScannerKeyCount === 4) setScannerLive('USB scanner active', 'live');
   }
 });
 
@@ -577,3 +616,4 @@ async function showReceipt(saleId, change) {
 render();
 checkShift().catch((e) => show(e.message));
 loadCatalog();
+requestAnimationFrame(() => $('search')?.focus({ preventScroll: true }));
