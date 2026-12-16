@@ -102,6 +102,7 @@ let catalogItems = [];
 let activeCategory = 'All medicines';
 let scannerBurst = 0;
 let lastScannerKeyAt = 0;
+let scannerIdleTimer = null;
 let globalScannerBuffer = '';
 let globalScannerLastKeyAt = 0;
 let globalScannerKeyCount = 0;
@@ -210,8 +211,21 @@ $('search').addEventListener('keydown', (event) => {
     scannerBurst = now - lastScannerKeyAt < 90 ? scannerBurst + 1 : 1;
     lastScannerKeyAt = now;
     if (scannerBurst >= 4) setScannerLive('USB scanner active', 'live', 6000);
+    // Some keyboard-wedge scanners do not have Enter configured as a suffix.
+    // A short, rapid burst followed by a pause is still a complete scan.
+    clearTimeout(scannerIdleTimer);
+    scannerIdleTimer = window.setTimeout(() => {
+      const code = $('search').value.trim();
+      if (scannerBurst >= 4 && code.length >= 4) {
+        scannerBurst = 0;
+        setScannerLive('Barcode received · looking it up', 'active');
+        addScannedBarcode(code);
+      }
+    }, 180);
   }
-  if (event.key === 'Enter') {
+  if (event.key === 'Enter' || (event.key === 'Tab' && scannerBurst >= 4)) {
+    clearTimeout(scannerIdleTimer);
+    scannerBurst = 0;
     event.preventDefault();
     const code = $('search').value.trim();
     if (code) {
