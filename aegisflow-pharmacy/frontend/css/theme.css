@@ -51,6 +51,15 @@ body { color: var(--ink); font-size: 14px; }
 .scan-guide { position:absolute; width:76%; height:33%; border:2px solid #e6b75d; border-radius:12px; box-shadow:0 0 0 999px #0002; }
 .scanner-status { min-height:20px; margin-bottom:12px; }
 .scanner-card .quiet-button { min-height:38px; }
+.phone-scanner { margin-top:16px; padding-top:13px; border-top:1px solid #eee6e1; }
+.phone-scanner-toggle { padding:0; border:0; background:transparent; color:#8f472f; font:600 12px 'DM Sans',sans-serif; cursor:pointer; }
+.phone-scanner-panel { margin-top:12px; padding:13px; border:1px solid #eee4dc; border-radius:9px; background:#fbf8f5; text-align:center; }
+.phone-scanner-panel[hidden] { display:none !important; }
+.phone-scanner-panel>b { color:#43362f; font-size:13px; }
+.phone-scanner-panel>p { margin:5px auto 10px; max-width:280px; font-size:11px; }
+.phone-scanner-panel>span { display:block; margin-top:9px; color:#75665d; font-size:11px; }
+#pairQr { display:grid; place-items:center; min-height:12px; }
+#pairQr img { width:176px; height:176px; padding:7px; border:1px solid #e9e2dd; border-radius:6px; background:#fff; }
 .product-results:has(.list-group-item) { padding: 2px 4px 10px 1px; }
 .result-row { border-radius: 11px !important; padding: 15px !important; }
 .result-row strong { font-size: 14px; }
@@ -120,6 +129,11 @@ body { color: var(--ink); font-size: 14px; }
 .rail-profile b { color:#f3f6f9; font-size:11px; }
 .rail-profile small { color:#99a8b7; font-size:9px; margin-top:2px; }
 .rail-profile>a { color:#aab6c4; text-decoration:none; padding:6px; }
+.profile-picture-image { display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; }
+.workspace-profile { display:flex; align-items:center; gap:9px; margin-top:auto; border-top:1px solid #2b3747; padding-top:12px; }
+.workspace-profile .rail-avatar { width:34px; height:34px; flex:none; padding:0; overflow:hidden; }
+.signout-button { border:0; background:transparent; color:#b4c0cb; font:11px 'DM Sans',sans-serif; cursor:pointer; }
+.signout-button:hover { color:#fff; }
 .pos-page .pos-workspace { width:calc(100% - 216px); max-width:none; height:100vh; overflow:auto; margin-left:216px; padding:20px 25px 24px; }
 .pos-page .pos-topbar { margin-bottom:15px; padding:0 0 13px; }
 .pos-page .pos-topbar h1 { margin-top:3px; font-size:26px; }
@@ -170,6 +184,6 @@ body { color: var(--ink); font-size: 14px; }
 .results-loading,.empty-state { grid-column:1/-1; }
 @keyframes medicine-in { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
 @media (max-width:1250px) { .pos-page .content-layout { grid-template-columns:minmax(0,1fr) 340px; gap:12px; } .pos-page .product-results.medicine-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .pos-page .pos-workspace { padding-inline:18px; } }
-@media (max-width:960px) { .pos-page .rail { width:62px; align-items:center; padding:15px 7px; } .pos-page .rail nav { width:100%; align-items:center; } .pos-page .rail-link { width:40px; height:40px; min-height:40px; justify-content:center; padding:0; } .pos-page .rail-link span,.rail-profile div,.rail-profile>a { display:none; } .rail-profile { justify-content:center; width:100%; } .pos-page .pos-workspace { width:calc(100% - 62px); margin-left:62px; } }
+@media (max-width:960px) { .pos-page .rail { width:62px; align-items:center; padding:15px 7px; } .pos-page .rail nav { width:100%; align-items:center; } .pos-page .rail-link { width:40px; height:40px; min-height:40px; justify-content:center; padding:0; } .pos-page .rail-link span,.rail-profile div,.rail-profile>a { display:none; } .rail-profile { justify-content:center; width:100%; } .workspace-profile { justify-content:center; width:100%; } .workspace-profile .signout-button { display:none; } .pos-page .pos-workspace { width:calc(100% - 62px); margin-left:62px; } }
 @media (max-width:760px) { .pos-page { overflow:auto; } .pos-page .pos-workspace { height:auto; overflow:visible; } .pos-page .content-layout { grid-template-columns:1fr; } .pos-page .product-results.medicine-grid { max-height:430px; } .pos-page .sale-panel { position:relative; height:auto; min-height:560px; max-height:none; } .pos-page .table-wrap { min-height:150px; } }
 @media (max-width:520px) { .pos-page .pos-workspace { padding:14px 10px; } .pos-page .product-results.medicine-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .medicine-card { padding:8px; } .medicine-info h3 { font-size:11px; } .catalog-status { display:none; } .catalog-tools { font-size:9px; } .pos-page .pos-topbar { align-items:center; } }

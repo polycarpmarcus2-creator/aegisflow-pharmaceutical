@@ -1,4 +1,5 @@
-import { api, getUser, logout } from './api.js';
+import { api, getApiBase, getUser, getToken, logout } from './api.js';
+import { attachProfilePicture } from './profile-picture.js';
 
 const user = getUser();
 if (!user) location.href = 'index.html';
@@ -17,6 +18,7 @@ $('greetingName').textContent = user.full_name?.split(' ')[0] || user.name?.spli
 $('avatarInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 $('railName').textContent = user.full_name || user.username || 'Aegisflow';
 $('railInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+attachProfilePicture();
 $('logoutBtn').onclick = logout;
 
 function show(text, type = 'danger') {
@@ -182,17 +184,70 @@ $('search').addEventListener('keydown', (event) => {
 let cameraStream = null;
 let scannerFrame = null;
 let scannerActive = false;
+let fallbackCameraReader = null;
 async function stopCameraScanner() {
   scannerActive = false;
   if (scannerFrame) cancelAnimationFrame(scannerFrame);
   scannerFrame = null;
+  fallbackCameraReader?.reset();
+  fallbackCameraReader = null;
   cameraStream?.getTracks().forEach((track) => track.stop());
   cameraStream = null;
   $('#scannerVideo').srcObject = null;
 }
+let pairingSocket = null;
+let pairingRequested = false;
+function setPairStatus(message) { $('#pairStatus').textContent = message; }
+function connectPhoneScanner() {
+  if (pairingSocket && pairingSocket.readyState <= WebSocket.OPEN) {
+    pairingSocket.close();
+    pairingSocket = null;
+  }
+  const apiOrigin = new URL(getApiBase(), window.location.href);
+  const wsProtocol = apiOrigin.protocol === 'https:' ? 'wss:' : 'ws:';
+  pairingSocket = new WebSocket(`${wsProtocol}//${apiOrigin.host}/ws?role=pc&token=${encodeURIComponent(getToken() || '')}`);
+  setPairStatus('Connecting to scanner service…');
+  pairingSocket.onmessage = async (event) => {
+    const message = JSON.parse(event.data);
+    if (message.type === 'session') {
+      const phoneUrl = `${apiOrigin.origin}/scan?code=${encodeURIComponent(message.code)}`;
+      $('#pairQr').innerHTML = '';
+      if (window.QRCode) new QRCode($('#pairQr'), { text: phoneUrl, width: 176, height: 176 });
+      else $('#pairQr').innerHTML = `<a href="${escapeHtml(phoneUrl)}" target="_blank" rel="noopener">Open phone scanner</a>`;
+      $('#pairQr').dataset.phoneUrl = phoneUrl;
+      setPairStatus('Ready to pair. Scan with the phone camera.');
+    }
+    if (message.type === 'phone-connected') setPairStatus('Phone connected. Scan a medicine barcode.');
+    if (message.type === 'phone-disconnected') setPairStatus('Phone disconnected. Scan the QR code to reconnect.');
+    if (message.type === 'scan') {
+      setPairStatus(`Received barcode ${message.barcode}. Looking it up…`);
+      await addScannedBarcode(message.barcode);
+    }
+  };
+  pairingSocket.onopen = () => {
+    window.setTimeout(() => {
+      if (pairingSocket?.readyState === WebSocket.OPEN && !$('#pairQr').dataset.phoneUrl) {
+        setPairStatus('Connected to the backend, waiting for a pairing code. Try closing and reopening the scanner.');
+      }
+    }, 6000);
+  };
+  pairingSocket.onerror = () => setPairStatus('Could not connect. Confirm the backend is running and redeploy its WebSocket support.');
+  pairingSocket.onclose = (event) => {
+    if (event.code === 4003) setPairStatus('Your login session expired. Sign in again, then reopen the scanner.');
+    else if (event.code === 4002) setPairStatus('The backend does not recognize the phone scanner WebSocket route.');
+  };
+}
+$('#phoneScannerToggle').onclick = () => {
+  const panel = $('#phoneScannerPanel');
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden && !pairingRequested) {
+    pairingRequested = true;
+    connectPhoneScanner();
+  }
+};
 async function startCameraScanner() {
-  if (!('BarcodeDetector' in window)) {
-    $('#scannerStatus').textContent = 'Camera barcode scanning is unavailable in this browser. Use a USB scanner or type a barcode and press Enter.';
+  if (!('BarcodeDetector' in window) && !window.ZXing?.BrowserMultiFormatReader) {
+    $('#scannerStatus').textContent = 'Camera scanning is unavailable because this browser could not load a barcode reader. Use a USB scanner or type a barcode and press Enter.';
     return;
   }
   try {
@@ -201,9 +256,27 @@ async function startCameraScanner() {
     const video = $('#scannerVideo');
     video.srcObject = cameraStream;
     await video.play();
-    const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'qr_code'] });
     scannerActive = true;
     $('#scannerStatus').textContent = 'Camera ready. Hold the barcode inside the frame.';
+    if (!('BarcodeDetector' in window)) {
+      fallbackCameraReader = new ZXing.BrowserMultiFormatReader();
+      await fallbackCameraReader.decodeFromStream(cameraStream, video, async (result) => {
+        if (!result || !scannerActive) return;
+        const barcode = result.getText();
+        await stopCameraScanner();
+        $('#scannerOverlay').hidden = true;
+        await addScannedBarcode(barcode);
+      });
+      return;
+    }
+    let detector;
+    if (typeof BarcodeDetector.getSupportedFormats === 'function') {
+      const supported = await BarcodeDetector.getSupportedFormats();
+      const formats = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'qr_code'].filter((format) => supported.includes(format));
+      detector = new BarcodeDetector({ formats });
+    } else {
+      detector = new BarcodeDetector();
+    }
     const detect = async () => {
       if (!scannerActive) return;
       try {
@@ -225,7 +298,13 @@ async function startCameraScanner() {
 }
 $('#openScanner').onclick = () => { $('#scannerOverlay').hidden = false; startCameraScanner(); };
 $('#retryScanner').onclick = startCameraScanner;
-$('#closeScanner').onclick = async () => { await stopCameraScanner(); $('#scannerOverlay').hidden = true; };
+$('#closeScanner').onclick = async () => {
+  await stopCameraScanner();
+  pairingSocket?.close();
+  pairingSocket = null;
+  pairingRequested = false;
+  $('#scannerOverlay').hidden = true;
+};
 document.addEventListener('keydown', (event) => {
   if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
     event.preventDefault();

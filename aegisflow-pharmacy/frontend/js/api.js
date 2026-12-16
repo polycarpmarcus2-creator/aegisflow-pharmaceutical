@@ -11,6 +11,8 @@ const API = configuredApi
       ? 'https://aegisflow-pharmaceutical.onrender.com/api'
       : '/api';
 
+export const getApiBase = () => API;
+
 export const getToken = () => localStorage.getItem('token');
 export const getUser = () => JSON.parse(localStorage.getItem('user') || 'null');
 
