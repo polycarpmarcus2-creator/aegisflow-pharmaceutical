@@ -5,7 +5,12 @@ import { mountThemeToggle } from './theme-toggle.js';
 const user = getUser();
 if (!user) location.href = 'index.html';
 
-const $ = (id) => document.getElementById(id.replace(/^/,''));
+const $ = (selector) => {
+  if (selector.startsWith('#') || selector.startsWith('.') || selector.startsWith('[')) {
+    return document.querySelector(selector);
+  }
+  return document.getElementById(selector);
+};
 let scannerStatusTimer = null;
 function setScannerLive(message, state = 'ready', resetAfter = 0) {
   const status = $('scannerLiveStatus');
