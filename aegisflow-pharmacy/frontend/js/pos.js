@@ -76,28 +76,119 @@ $('closeShiftGo').onclick = async () => {
 
 
 let timer;
+let searchSequence = 0;
 $('search').oninput = () => {
   clearTimeout(timer);
   timer = setTimeout(async () => {
     const text = $('search').value.trim();
-    if (!text) { $('results').innerHTML = ''; return; }
+    const requestId = ++searchSequence;
+    if (!text) { $('results').innerHTML = '<div class="search-prompt"><span>⌕</span><b>Your inventory is ready</b><small>Type a medicine name or scan its barcode to add an item.</small></div>'; return; }
+    if (text.length < 2) return;
+    $('results').innerHTML = '<div class="results-loading">Searching your inventory…</div>';
     try {
-      const data = await api(`/products?search=${encodeURIComponent(text)}`);
-      const list = data.products || data.items || data;
+      const [productData, stockData] = await Promise.all([
+        api(`/products?search=${encodeURIComponent(text)}&limit=8`),
+        api(`/inventory/stock?search=${encodeURIComponent(text)}&limit=8`),
+      ]);
+      if (requestId !== searchSequence || $('search').value.trim() !== text) return;
+      const list = productData.products || productData.items || productData;
+      const stockRows = stockData.stock || [];
+      const stockById = new Map(stockRows.map((item) => [Number(item.id), item]));
       $('results').innerHTML = '';
       list.slice(0, 8).forEach((p) => {
+        const stockItem = stockById.get(Number(p.id)) || {};
         const row = document.createElement('button');
         row.className = 'list-group-item list-group-item-action result-row';
         const units = p.units || p.product_units || [];
         const unit = units.find((item) => item.is_default || item.isDefault) || units[0];
-        const stock = Number(p.stock ?? p.quantity_in_stock ?? p.quantityInStock ?? 0);
-        row.innerHTML = `<strong>${p.name || 'Medicine'}</strong><small>${p.generic_name || p.genericName || p.category_name || p.category || 'Pharmacy medicine'}${p.requires_prescription || p.prescription_required ? ' · Rx' : ''}</small><span class="result-meta"><span class="result-price">KES ${money(unit?.selling_price ?? unit?.sellingPrice)}</span><span class="result-stock ${stock <= 0 ? 'out' : stock <= 8 ? 'low' : ''}">${stock <= 0 ? 'Check stock' : stock <= 8 ? `Low · ${stock} left` : `${stock} in stock`}</span></span>`;
+        const stock = Number(stockItem.sellable_qty ?? p.stock ?? 0);
+        row.innerHTML = `<strong>${p.name || 'Medicine'}</strong><small>${p.generic_name || p.genericName || p.category_name || p.category || 'Pharmacy medicine'}${p.requires_prescription || p.prescription_required ? ' · Rx' : ''}</small><span class="result-meta"><span class="result-price">KES ${money(unit?.selling_price ?? unit?.sellingPrice)}</span><span class="result-stock ${stock <= 0 ? 'out' : stock <= (stockItem.reorder_level || 8) ? 'low' : ''}">${stock <= 0 ? 'Out of stock' : stock <= (stockItem.reorder_level || 8) ? `Low · ${stock} left` : `${stock} in stock`}</span></span>`;
         row.onclick = () => addProduct(p.id);
         $('results').appendChild(row);
       });
-    } catch (e) { show(e.message); }
-  }, 300);
+      if (!list.length) $('results').innerHTML = '<div class="empty-state"><b>No matching medicines</b>Try another name or scan the package barcode.</div>';
+    } catch (e) {
+      if (requestId !== searchSequence) return;
+      $('results').innerHTML = `<div class="empty-state"><b>Search could not load</b>${e.message}</div>`;
+      show(e.message);
+    }
+  }, 180);
 };
+
+async function addScannedBarcode(barcode) {
+  clearTimeout(timer);
+  searchSequence += 1;
+  const code = String(barcode || '').trim();
+  if (code.length < 4) return;
+  try {
+    const data = await api(`/barcodes/${encodeURIComponent(code)}`);
+    if (!data.product) throw new Error(data.message || 'This barcode is not registered to a medicine.');
+    await addProduct(data.product.id, 1, data.scannedUnit?.id || null);
+    $('results').innerHTML = `<div class="scan-success"><span>✓</span><div><b>${data.product.name}</b><small>Barcode ${code} added to this sale</small></div></div>`;
+    $('search').value = '';
+  } catch (error) {
+    show(error.message);
+    $('search').value = code;
+    $('search').focus();
+  }
+}
+
+// Most USB/Bluetooth scanners act like a keyboard and finish each code with Enter.
+$('search').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    const code = $('search').value.trim();
+    if (code) addScannedBarcode(code);
+  }
+});
+
+let cameraStream = null;
+let scannerFrame = null;
+let scannerActive = false;
+async function stopCameraScanner() {
+  scannerActive = false;
+  if (scannerFrame) cancelAnimationFrame(scannerFrame);
+  scannerFrame = null;
+  cameraStream?.getTracks().forEach((track) => track.stop());
+  cameraStream = null;
+  $('#scannerVideo').srcObject = null;
+}
+async function startCameraScanner() {
+  if (!('BarcodeDetector' in window)) {
+    $('#scannerStatus').textContent = 'Camera barcode scanning is unavailable in this browser. Use a USB scanner or type a barcode and press Enter.';
+    return;
+  }
+  try {
+    await stopCameraScanner();
+    cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    const video = $('#scannerVideo');
+    video.srcObject = cameraStream;
+    await video.play();
+    const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'qr_code'] });
+    scannerActive = true;
+    $('#scannerStatus').textContent = 'Camera ready. Hold the barcode inside the frame.';
+    const detect = async () => {
+      if (!scannerActive) return;
+      try {
+        const codes = await detector.detect(video);
+        if (codes.length && codes[0].rawValue) {
+          const barcode = codes[0].rawValue;
+          await stopCameraScanner();
+          $('#scannerOverlay').hidden = true;
+          await addScannedBarcode(barcode);
+          return;
+        }
+      } catch {}
+      scannerFrame = requestAnimationFrame(detect);
+    };
+    detect();
+  } catch (error) {
+    $('#scannerStatus').textContent = error.name === 'NotAllowedError' ? 'Camera permission was blocked. Allow camera access and try again.' : 'Could not start the camera. Try a USB scanner or enter the barcode in search.';
+  }
+}
+$('#openScanner').onclick = () => { $('#scannerOverlay').hidden = false; startCameraScanner(); };
+$('#retryScanner').onclick = startCameraScanner;
+$('#closeScanner').onclick = async () => { await stopCameraScanner(); $('#scannerOverlay').hidden = true; };
 
 async function loadProduct(id) {
   const data = await api(`/products/${id}`);
