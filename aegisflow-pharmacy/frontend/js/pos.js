@@ -6,6 +6,21 @@ const user = getUser();
 if (!user) location.href = 'index.html';
 
 const $ = (id) => document.getElementById(id);
+let scannerStatusTimer = null;
+function setScannerLive(message, state = 'ready', resetAfter = 0) {
+  const status = $('scannerLiveStatus');
+  if (!status) return;
+  status.dataset.state = state;
+  $('scannerLiveText').textContent = message;
+  clearTimeout(scannerStatusTimer);
+  if (resetAfter) scannerStatusTimer = window.setTimeout(() => setScannerLive('Scanner input ready', 'ready'), resetAfter);
+}
+function setInventoryStatus(message, state) {
+  const status = $('inventoryStatus');
+  if (!status) return;
+  status.dataset.state = state;
+  $('inventoryStatusText').textContent = message;
+}
 const money = (n) => Number(n || 0).toFixed(2);
 const round = (n) => Math.round(n * 100) / 100;
 const modal = (id) => bootstrap.Modal.getOrCreateInstance($(id));
@@ -85,6 +100,8 @@ let timer;
 let searchSequence = 0;
 let catalogItems = [];
 let activeCategory = 'All medicines';
+let scannerBurst = 0;
+let lastScannerKeyAt = 0;
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 function renderCategoryFilters() {
@@ -116,6 +133,7 @@ function renderCatalog(items = catalogItems) {
 
 async function loadCatalog(search = '') {
   const requestId = ++searchSequence;
+  if (!search) setInventoryStatus('Checking inventory…', 'pending');
   $('#results').classList.add('medicine-grid');
   $('#results').innerHTML = '<div class="results-loading">Loading medicines and current stock…</div>';
   try {
@@ -126,11 +144,13 @@ async function loadCatalog(search = '') {
     const products = productData.products || [];
     const stock = new Map((stockData.stock || []).map((row) => [Number(row.id), row]));
     catalogItems = products.map((product) => ({ ...product, ...(stock.get(Number(product.id)) || {}) }));
+    if (!search) setInventoryStatus('Inventory connected', 'live');
     renderCategoryFilters();
     renderCatalog();
   } catch (error) {
     if (requestId !== searchSequence) return;
     $('#catalogHint').textContent = 'Could not load current inventory';
+    if (!search) setInventoryStatus('Inventory unavailable', 'error');
     $('#results').innerHTML = `<div class="empty-state"><b>Inventory could not load</b>${escapeHtml(error.message)}<br><button class="quiet-button" type="button" id="retryCatalog">Try again</button></div>`;
   }
 }
@@ -160,14 +180,20 @@ async function addScannedBarcode(barcode) {
   clearTimeout(timer);
   searchSequence += 1;
   const code = String(barcode || '').trim();
-  if (code.length < 4) return;
+  if (code.length < 4) {
+    setScannerLive('Barcode is too short', 'error', 6000);
+    return;
+  }
+  setScannerLive('Barcode received · looking it up', 'active');
   try {
     const data = await api(`/barcodes/${encodeURIComponent(code)}`);
     if (!data.product) throw new Error(data.message || 'This barcode is not registered to a medicine.');
-    await addProduct(data.product.id, 1, data.scannedUnit?.id || null);
+    if (!await addProduct(data.product.id, 1, data.scannedUnit?.id || null)) throw new Error('Medicine could not be added to this sale.');
     $('results').innerHTML = `<div class="scan-success"><span>✓</span><div><b>${data.product.name}</b><small>Barcode ${code} added to this sale</small></div></div>`;
     $('search').value = '';
+    setScannerLive('Barcode scanned · added to sale', 'live', 6000);
   } catch (error) {
+    setScannerLive('Scan failed · check barcode or connection', 'error', 8000);
     show(error.message);
     $('search').value = code;
     $('search').focus();
@@ -176,10 +202,19 @@ async function addScannedBarcode(barcode) {
 
 // Most USB/Bluetooth scanners act like a keyboard and finish each code with Enter.
 $('search').addEventListener('keydown', (event) => {
+  if (event.key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey) {
+    const now = performance.now();
+    scannerBurst = now - lastScannerKeyAt < 90 ? scannerBurst + 1 : 1;
+    lastScannerKeyAt = now;
+    if (scannerBurst >= 4) setScannerLive('USB scanner active', 'live', 6000);
+  }
   if (event.key === 'Enter') {
     event.preventDefault();
     const code = $('search').value.trim();
-    if (code) addScannedBarcode(code);
+    if (code) {
+      setScannerLive('Barcode received · looking it up', 'active');
+      addScannedBarcode(code);
+    }
   }
 });
 
@@ -208,6 +243,7 @@ function connectPhoneScanner() {
   const apiOrigin = new URL(getApiBase(), window.location.href);
   const wsProtocol = apiOrigin.protocol === 'https:' ? 'wss:' : 'ws:';
   pairingSocket = new WebSocket(`${wsProtocol}//${apiOrigin.host}/ws?role=pc&token=${encodeURIComponent(getToken() || '')}`);
+  setScannerLive('Connecting phone scanner…', 'pending');
   setPairStatus('Connecting to scanner service…');
   pairingSocket.onmessage = async (event) => {
     let message;
@@ -219,11 +255,13 @@ function connectPhoneScanner() {
       else $('#pairQr').innerHTML = `<a href="${escapeHtml(phoneUrl)}" target="_blank" rel="noopener">Open phone scanner</a>`;
       $('#pairQr').dataset.phoneUrl = phoneUrl;
       setPairStatus('Ready to pair. Scan with the phone camera.');
+      setScannerLive('Phone scanner ready to pair', 'pending');
     }
-    if (message.type === 'phone-connected') setPairStatus('Phone connected. Scan a medicine barcode.');
-    if (message.type === 'phone-disconnected') setPairStatus('Phone disconnected. Scan the QR code to reconnect.');
+    if (message.type === 'phone-connected') { setPairStatus('Phone connected. Scan a medicine barcode.'); setScannerLive('Phone scanner live', 'live'); }
+    if (message.type === 'phone-disconnected') { setPairStatus('Phone disconnected. Scan the QR code to reconnect.'); setScannerLive('Phone disconnected · scan to reconnect', 'pending'); }
     if (message.type === 'scan') {
       setPairStatus(`Received barcode ${message.barcode}. Looking it up…`);
+      setScannerLive('Barcode received · looking it up', 'active');
       await addScannedBarcode(message.barcode);
     }
   };
@@ -231,15 +269,16 @@ function connectPhoneScanner() {
     window.setTimeout(() => {
       if (pairingSocket?.readyState === WebSocket.OPEN && !$('#pairQr').dataset.phoneUrl) {
         setPairStatus('Connected to the backend, waiting for a pairing code. Try closing and reopening the scanner.');
+        setScannerLive('Backend online · pairing code missing', 'error');
       }
     }, 6000);
   };
-  pairingSocket.onerror = () => setPairStatus('Could not connect. Confirm the backend is running and redeploy its WebSocket support.');
+  pairingSocket.onerror = () => { setPairStatus('Could not connect. Confirm the backend is running and redeploy its WebSocket support.'); setScannerLive('Phone scanner connection failed', 'error'); };
   pairingSocket.onclose = (event) => {
-    if (event.code === 4003) setPairStatus('Your login session expired. Sign in again, then reopen the scanner.');
-    else if (event.code === 4002) setPairStatus('The backend does not recognize the phone scanner WebSocket route.');
-    else if (event.code === 4004) setPairStatus('This pairing code expired. Close the scanner and open it again to create a new code.');
-    else if (event.code === 1006) setPairStatus('Scanner connection dropped. Check the backend URL and WebSocket support, then reopen the scanner.');
+    if (event.code === 4003) { setPairStatus('Your login session expired. Sign in again, then reopen the scanner.'); setScannerLive('Session expired · sign in again', 'error'); }
+    else if (event.code === 4002) { setPairStatus('The backend does not recognize the phone scanner WebSocket route.'); setScannerLive('Backend scanner route unavailable', 'error'); }
+    else if (event.code === 4004) { setPairStatus('This pairing code expired. Close the scanner and open it again to create a new code.'); setScannerLive('Pairing code expired · reopen scanner', 'error'); }
+    else if (event.code === 1006) { setPairStatus('Scanner connection dropped. Check the backend URL and WebSocket support, then reopen the scanner.'); setScannerLive('Phone scanner connection dropped', 'error'); }
   };
 }
 $('#phoneScannerToggle').onclick = () => {
@@ -251,12 +290,15 @@ $('#phoneScannerToggle').onclick = () => {
   }
 };
 async function startCameraScanner() {
+  setScannerLive('Starting camera scanner…', 'pending');
   if (!navigator.mediaDevices?.getUserMedia) {
     $('#scannerStatus').textContent = 'Camera access needs a secure HTTPS page and a supported browser. Use a USB scanner or type a barcode and press Enter.';
+    setScannerLive('Camera unavailable · HTTPS required', 'error');
     return;
   }
   if (!('BarcodeDetector' in window) && !window.ZXing?.BrowserMultiFormatReader) {
     $('#scannerStatus').textContent = 'Camera scanning is unavailable because this browser could not load a barcode reader. Use a USB scanner or type a barcode and press Enter.';
+    setScannerLive('Camera reader unavailable', 'error');
     return;
   }
   try {
@@ -267,6 +309,7 @@ async function startCameraScanner() {
     await video.play();
     scannerActive = true;
     $('#scannerStatus').textContent = 'Camera ready. Hold the barcode inside the frame.';
+    setScannerLive('Camera live · aim at a barcode', 'live');
     if (!('BarcodeDetector' in window)) {
       fallbackCameraReader = new ZXing.BrowserMultiFormatReader();
       await fallbackCameraReader.decodeFromStream(cameraStream, video, async (result) => {
@@ -303,6 +346,7 @@ async function startCameraScanner() {
     detect();
   } catch (error) {
     $('#scannerStatus').textContent = error.name === 'NotAllowedError' ? 'Camera permission was blocked. Allow camera access and try again.' : 'Could not start the camera. Try a USB scanner or enter the barcode in search.';
+    setScannerLive(error.name === 'NotAllowedError' ? 'Camera permission blocked' : 'Camera could not start', 'error');
   }
 }
 $('#openScanner').onclick = () => { $('#scannerOverlay').hidden = false; startCameraScanner(); };
@@ -313,6 +357,7 @@ $('#closeScanner').onclick = async () => {
   pairingSocket = null;
   pairingRequested = false;
   $('#scannerOverlay').hidden = true;
+  setScannerLive('Scanner input ready', 'ready');
 };
 document.addEventListener('keydown', (event) => {
   if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
@@ -342,7 +387,8 @@ async function addProduct(id, qty = 1, unitId = null) {
     $('results').innerHTML = '';
     $('search').focus();
     render();
-  } catch (e) { show(e.message); }
+    return true;
+  } catch (e) { show(e.message); return false; }
 }
 
 

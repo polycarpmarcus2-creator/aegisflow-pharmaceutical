@@ -38,6 +38,8 @@
         <a class="rail-link" href="pages/users.html" title="Team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 12 0v2M18 8h4M20 6v4"/></svg><span>Team</span></a>
         <a class="rail-link" href="pages/reports.html" title="Reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17"/><rect x="7" y="11" width="3" height="5" rx="1"/><rect x="13" y="7" width="3" height="9" rx="1"/><rect x="19" y="4" width="2" height="12" rx="1"/></svg><span>Reports</span></a>
         <a class="rail-link" href="pages/settings.html" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9L16 21h-3l-.4-1.9a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.5-1.1a7 7 0 0 1 0-1.8l-1.5-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9L13 8h3l.4 1.9a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.5 1.1a7 7 0 0 1-.1 1.4Z"/></svg><span>Settings</span></a>
+        <a class="rail-link" href="pages/faq.html" title="FAQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.6 1.4c-.7 1-2.2 1.4-2.2 3M12 17h.01"/></svg><span>FAQ</span></a>
+        <a class="rail-link" href="pages/about.html" title="About Aegisflow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></a>
       </nav>
       <div class="rail-profile"><button class="rail-avatar" id="railInitials" data-profile-avatar type="button">AF</button><div><b id="railName">Aegisflow</b><small>Shift active</small></div><a href="pages/settings.html" title="Settings">⚙</a></div>
     </aside>
@@ -73,6 +75,7 @@
             autofocus
           /><kbd>/</kbd>
         </div>
+        <div class="scanner-live" id="scannerLiveStatus" data-state="ready" role="status" aria-live="polite"><span class="scanner-live-dot"></span><span id="scannerLiveText">Scanner input ready</span></div>
         <button class="scan-action" id="openScanner" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 12h10M12 7v10"/></svg><span>Scan with camera</span></button>
       </section>
       <section class="scanner-overlay" id="scannerOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="scannerTitle"><div class="scanner-card"><button id="closeScanner" type="button" class="scanner-close" aria-label="Close scanner">×</button><div class="eyebrow">AEGISFLOW SCANNER</div><h2 id="scannerTitle">Scan a barcode</h2><p>Point your camera at a medicine barcode to add it to the sale.</p><div class="camera-frame"><video id="scannerVideo" playsinline muted></video><span class="scan-guide"></span></div><div class="scanner-status" id="scannerStatus">Starting camera…</div><button id="retryScanner" class="quiet-button" type="button">Start camera</button><div class="phone-scanner"><button id="phoneScannerToggle" type="button" class="phone-scanner-toggle">Use a phone as scanner</button><div id="phoneScannerPanel" class="phone-scanner-panel" hidden><b>Pair a phone scanner</b><p>Open your phone camera and scan this QR code. Keep this screen open while scanning products.</p><div id="pairQr"></div><span id="pairStatus">Connecting to scanner service…</span></div></div></div></section>
@@ -84,7 +87,7 @@
               <h2>All medicines</h2>
               <p>Choose an item to add it to this sale</p>
             </div>
-            <div class="catalog-status"><span class="live-indicator"></span> Stock updated live</div>
+            <div class="catalog-status" id="inventoryStatus" data-state="pending" role="status" aria-live="polite"><span class="live-indicator"></span><span id="inventoryStatusText">Connecting to inventory…</span></div>
           </div>
           <div id="categoryFilters" class="category-filters" aria-label="Filter medicines by category"></div>
           <div class="catalog-tools"><span id="catalogHint">Loading current stock…</span><a class="catalog-link" href="pages/products.html">Manage catalogue ↗</a></div>
