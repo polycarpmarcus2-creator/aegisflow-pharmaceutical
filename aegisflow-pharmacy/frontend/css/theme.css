@@ -1,0 +1,65 @@
+:root {
+  --brand: #a34f34;
+  --brand-dark: #863f2d;
+  --gold: #bd8c3b;
+  --ink: #342b28;
+}
+
+body { color: var(--ink); font-size: 14px; }
+.eyebrow { color: #84766f; font-size: 11px; letter-spacing: .11em; }
+.brand-mark { background: var(--brand); }
+.brand-mark svg { width: 20px; height: 20px; fill: currentColor; }
+.rail-link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rail-link:hover, .rail-link.active { background: #f6ebe6; color: #963f2c; }
+.pos-topbar { padding-bottom: 16px; border-bottom: 1px solid #e9e2dd; }
+.pos-topbar h1 { font-size: 30px; }
+.pos-topbar p, .search-field input { font-size: 14px; }
+.scan-hint, .quick-notes p { font-size: 11px; }
+.catalog-intro { background: linear-gradient(120deg, #f5e9e2, #fbf6ed 80%, #f0e5d8); border: 1px solid #eadbd0; }
+.catalog-intro h2 { font-size: 20px; }
+.catalog-intro p { font-size: 12px; }
+.catalog-decoration { color: #a34f3410; }
+.search-panel:focus-within { border-color: #cc987a; box-shadow: 0 0 0 3px #a34f3414; }
+.product-results:has(.list-group-item) { padding: 2px 4px 10px 1px; }
+.result-row { border-radius: 11px !important; padding: 15px !important; }
+.result-row strong { font-size: 14px; }
+.result-row small { font-size: 11px; }
+.result-row .result-price { font-size: 14px; }
+.result-row .result-stock { font-size: 10px; }
+.quick-notes b, .customer-row b { font-size: 12px; }
+.sale-panel-head h2 { font-size: 20px; }
+.customer-row small { font-size: 10px; }
+.cart-head { font-size: 12px; }
+.cart-table { font-size: 11px; }
+.cart-table thead th { font-size: 9px; }
+.sale-totals > div:not(.discount-note) { font-size: 12px; }
+.sale-totals > div b { font-size: 12px; }
+.sale-totals .total-row { font-size: 14px !important; }
+.sale-totals .total-row b { font-size: 20px; }
+.payment-heading > span { font-size: 10px; }
+.payment-list .form-select, .payment-list .form-control { font-size: 11px; }
+.hold-button, .pay-button { font-size: 12px; }
+.pay-button, .form-submit { background: var(--brand); }
+.pay-button:hover, .form-submit:hover { background: var(--brand-dark); }
+.form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
+
+.login-page { background: radial-gradient(ellipse at 50% 8%, #f0e2d6 0, transparent 42%), #f3f6f7; }
+.login-shell { width: min(100% - 32px, 390px); margin: auto; }
+.login-brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; color: #684334; font-size: 13px; font-weight: 700; letter-spacing: .16em; }
+.login-brand .brand-mark { width: 36px; height: 36px; }
+.login-card { width: 100% !important; border: 1px solid #e9e2dd; border-radius: 15px; box-shadow: 0 12px 38px #4d302010 !important; }
+.login-card .card-body { padding: 30px !important; }
+.login-card h4 { color: #342b28; font-size: 26px; font-weight: 700; letter-spacing: -.04em; }
+.login-subtitle { color: #857873; font-size: 13px; }
+.login-card .form-label { color: #574943; font-size: 12px; font-weight: 600; }
+.login-card .form-control { height: 46px; border: 1px solid #e4dcd6; border-radius: 8px; font: 14px 'DM Sans', sans-serif; }
+.login-card .form-control:focus { border-color: #bd8c75; box-shadow: 0 0 0 3px #a34f3418; }
+.login-card .btn-primary { height: 46px; margin-top: 5px; border: 0; border-radius: 8px; background: var(--brand); font: 700 14px 'DM Sans', sans-serif; }
+.login-card .btn-primary:hover { background: var(--brand-dark); }
+.login-footnote { margin: 18px 0; color: #978b84; font-size: 11px; text-align: center; }
+.password-control button { color: #963f2c; font: 600 12px 'DM Sans', sans-serif; }
+
+@media (max-width: 850px) {
+  .pos-topbar h1 { font-size: 26px; }
+  .result-row { padding: 12px !important; }
+}
