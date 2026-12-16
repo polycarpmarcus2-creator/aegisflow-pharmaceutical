@@ -5,7 +5,7 @@ import { mountThemeToggle } from './theme-toggle.js';
 const user = getUser();
 if (!user) location.href = 'index.html';
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id.replace(/^/,''));
 let scannerStatusTimer = null;
 function setScannerLive(message, state = 'ready', resetAfter = 0) {
   const status = $('scannerLiveStatus');
