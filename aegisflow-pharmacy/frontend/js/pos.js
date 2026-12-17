@@ -1,6 +1,7 @@
 import { api, getApiBase, getUser, logout } from './api.js';
 import { attachProfilePicture } from './profile-picture.js';
 import { mountThemeToggle } from './theme-toggle.js';
+import { mountNavigation } from './navigation.js';
 
 const user = getUser();
 if (!user) location.href = 'index.html';
@@ -40,6 +41,7 @@ $('avatarInitials').textContent = (user.full_name || user.name || 'AF').split(/\
 $('railName').textContent = user.full_name || user.username || 'Aegisflow';
 $('railInitials').textContent = (user.full_name || user.name || 'AF').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 attachProfilePicture();
+mountNavigation();
 mountThemeToggle($('.top-actions'));
 $('logoutBtn').onclick = logout;
 

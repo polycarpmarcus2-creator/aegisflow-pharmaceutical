@@ -19,8 +19,9 @@
     <link href="css/theme.css" rel="stylesheet" />
   </head>
   <body class="pos-page">
-    <aside class="rail">
+    <aside class="rail" id="appNavigation">
     <a class="brand-mark" href="pages/dashboard.html" aria-label="Aegisflow overview"><img src="assets/images/aegisflow-brand.jpeg" alt="Aegisflow" /></a>
+      <button class="nav-close" type="button" data-nav-close aria-label="Close navigation">×</button>
       <nav aria-label="Main navigation">
         <a class="rail-link active" href="pos.html" title="Point of sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Point of sale</span></a>
         <a class="rail-link" href="pages/dashboard.html" title="Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Overview</span></a>
@@ -43,8 +44,10 @@
       </nav>
       <div class="rail-profile"><button class="rail-avatar" id="railInitials" data-profile-avatar type="button">AF</button><div><b id="railName">Aegisflow</b><small>Shift active</small></div><a href="pages/settings.html" title="Settings">⚙</a></div>
     </aside>
+    <button class="nav-backdrop" id="navBackdrop" type="button" aria-label="Close navigation" hidden></button>
     <main class="pos-workspace">
       <header class="pos-topbar">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="appNavigation" aria-expanded="false"><span></span><span></span><span></span></button>
         <div>
           <div class="eyebrow">
             AEGISFLOW <span class="live-indicator"></span> SHIFT ACTIVE
@@ -59,7 +62,7 @@
           <button id="heldBtn" class="quiet-button">◷ &nbsp; Held sales</button
           ><button id="closeShiftBtn" class="quiet-button">Close shift</button
           ><button id="logoutBtn" class="profile-button">
-            <span id="avatarInitials">AF</span><span id="who"></span
+            <span id="avatarInitials" data-profile-avatar>AF</span><span id="who"></span
             ><span>⌄</span>
           </button>
         </div>

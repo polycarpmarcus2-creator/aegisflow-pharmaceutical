@@ -464,3 +464,63 @@ html[data-theme="dark"] .app-splash { background:#0c1421; }
 @media (max-width:960px) { .pos-page .rail { width:62px; align-items:center; padding:15px 7px; } .pos-page .rail nav { width:100%; align-items:center; } .pos-page .rail-link { width:40px; height:40px; min-height:40px; justify-content:center; padding:0; } .pos-page .rail-link span,.rail-profile div,.rail-profile>a { display:none; } .rail-profile { justify-content:center; width:100%; } .workspace-profile { justify-content:center; width:100%; } .workspace-profile .signout-button { display:none; } .pos-page .pos-workspace { width:calc(100% - 62px); margin-left:62px; } }
 @media (max-width:760px) { .pos-page { overflow:auto; } .pos-page .pos-workspace { height:auto; overflow:visible; } .pos-page .content-layout { grid-template-columns:1fr; } .pos-page .product-results.medicine-grid { max-height:430px; } .pos-page .sale-panel { position:relative; height:auto; min-height:560px; max-height:none; } .pos-page .table-wrap { min-height:150px; } }
 @media (max-width:520px) { .pos-page .pos-workspace { padding:14px 10px; } .pos-page .product-results.medicine-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .medicine-card { padding:8px; } .medicine-info h3 { font-size:11px; } .catalog-status { display:none; } .catalog-tools { font-size:9px; } .pos-page .pos-topbar { align-items:center; } }
+
+/* Shared compact shell: navigation lives in a hamburger drawer on every page. */
+.rail,.pos-page .rail {
+  position:fixed; inset:0 auto 0 0; z-index:30; width:min(300px, calc(100vw - 44px));
+  display:flex; flex-direction:column; align-items:stretch; gap:0; padding:20px 14px 14px;
+  overflow:hidden; background:#111c2c; border:0; color:#e7edf4;
+  box-shadow:18px 0 45px #10203330; transform:translateX(-105%);
+  transition:transform .24s cubic-bezier(.2,.75,.25,1); visibility:hidden;
+}
+body.nav-open .rail { transform:translateX(0); visibility:visible; }
+.rail-brand { display:flex; align-items:center; gap:10px; min-height:42px; padding:0 4px; color:#f3f6f9; text-decoration:none; }
+.rail-brand>span:last-child b { display:block; color:#f3f6f9; font-size:11px; letter-spacing:.12em; }
+.rail-brand small { display:block; color:#99a8b7; font-size:8px; letter-spacing:.1em; margin-top:2px; }
+.rail-brand .brand-mark { flex:none; width:37px; height:37px; overflow:hidden; border:1px solid #344355; border-radius:10px; background:#101b2a; }
+.rail nav,.pos-page .rail nav { display:grid; align-content:start; gap:4px; width:100%; margin:23px 0 0; padding:0 2px 18px; overflow-y:auto; scrollbar-width:thin; }
+.rail-link,.pos-page .rail-link { display:flex; align-items:center; justify-content:flex-start; gap:12px; width:100%; min-height:42px; height:auto; padding:0 11px; border-radius:9px; color:#afbac8; font-size:12px; text-decoration:none; }
+.rail-link .nav-icon { display:grid; place-items:center; width:21px; flex:none; }
+.rail-link svg,.pos-page .rail-link svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.rail-link:hover,.pos-page .rail-link:hover { background:#202e40; color:#f8fbff; transform:none; }
+.rail-link.active,.pos-page .rail-link.active { background:#1b3541; color:#65d4ba; font-weight:700; box-shadow:inset 3px 0 #36b99c; }
+.rail-profile { display:flex; align-items:center; gap:9px; margin-top:auto; border-top:1px solid #2b3747; padding:13px 3px 2px; }
+.rail-profile div,.rail-profile>a { display:block; }
+.rail-profile .rail-avatar { width:34px; height:34px; margin:0; flex:none; background:#31465a; color:#e1eee9; }
+.rail-profile div { min-width:0; flex:1; }
+.rail-profile b,.rail-profile small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rail-profile b { color:#f3f6f9; font-size:11px; }
+.rail-profile small { color:#99a8b7; font-size:9px; margin-top:2px; }
+.rail-profile>a { color:#aab6c4; text-decoration:none; padding:6px; }
+.nav-close { position:absolute; top:22px; right:15px; display:grid; place-items:center; width:34px; height:34px; border:1px solid #354456; border-radius:9px; background:#202e40; color:#e7edf4; font-size:23px; cursor:pointer; }
+.nav-backdrop { position:fixed; inset:0; z-index:29; width:100%; height:100%; border:0; background:#0b1725a6; backdrop-filter:blur(2px); }
+.nav-backdrop[hidden] { display:none; }
+.nav-toggle { display:grid; align-content:center; justify-items:center; gap:4px; width:42px; height:42px; flex:none; border:1px solid #dce5e5; border-radius:11px; background:#fff; color:#354a50; cursor:pointer; transition:border-color .16s,background .16s,transform .16s; }
+.nav-toggle:hover { border-color:#9bcac0; background:#f5fbf9; transform:translateY(-1px); }
+.nav-toggle span { width:17px; height:2px; border-radius:2px; background:currentColor; }
+.page-heading { display:flex; align-items:center; gap:15px; min-width:0; }
+.page-head { gap:16px; }
+.header-profile { display:flex; align-items:center; gap:10px; }
+.header-avatar { display:grid; place-items:center; width:38px; height:38px; flex:none; margin:0; padding:0; overflow:hidden; border-radius:50%; background:#e7efeb; color:#49796e; }
+.header-avatar .profile-picture-image,#avatarInitials .profile-picture-image { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+.user-chip { border:0; padding:0; background:transparent; font-size:12px; }
+.user-chip span { font-size:10px; }
+.header-signout { min-height:35px; border:1px solid #e2e8e9; border-radius:8px; padding:0 11px; background:#fff; color:#5d7278; font:600 11px 'DM Sans',sans-serif; cursor:pointer; }
+.header-signout:hover { color:#963f2c; border-color:#e7c9bf; }
+.main-area,.pos-page .pos-workspace { width:auto; margin-left:0; }
+.pos-page .pos-workspace { max-width:none; padding:29px clamp(20px,3vw,48px) 25px; }
+.pos-topbar { gap:16px; }
+.pos-topbar>div:first-of-type { margin-right:auto; }
+.pos-topbar .nav-toggle { margin-right:2px; }
+@media(max-width:700px) {
+  .page-head { min-height:112px; height:auto; padding:18px 16px; }
+  .page-content { padding:20px 16px; }
+  .header-profile { gap:7px; }
+  .header-profile .user-chip { display:none; }
+  .header-signout { padding:0 9px; }
+  .pos-page .pos-workspace { width:auto; margin-left:0; padding:17px 13px; }
+  .pos-page .pos-topbar { display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center; }
+  .pos-page .pos-topbar>div:first-of-type { margin:0; }
+  .pos-page .top-actions { grid-column:2 / 4; justify-content:flex-end; }
+}
+@media(prefers-reduced-motion:reduce) { .rail { transition:none; } }
